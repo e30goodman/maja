@@ -1020,7 +1020,14 @@
                                 text: 'Rejouer et stabiliser le groove inventé en cours (pulsation 7, Konnakol, Super-Phrases / permutations).'
                             }
                         ]
-                    },
+                    }
+                ]
+            },
+            {
+                id: 'mod-h',
+                title: 'MODULE 3',
+                subtitle: 'L\'HARMONIE',
+                lessons: [
                     {
                         id: 'm2-l17',
                         title: 'Leçon 17 — Walking Bass : voicings à 3 cordes & Jazz Blues Bb',
@@ -1156,7 +1163,7 @@
             {
                 hidden: true,
                 id: 'mod-3',
-                title: 'MODULE 3',
+                title: 'MODULE 4',
                 subtitle: 'DE LA MÉLODIE AU SON VIVANT',
                 lessons: [
                     {
@@ -1175,7 +1182,7 @@
             {
                 hidden: true,
                 id: 'mod-4',
-                title: 'MODULE 4',
+                title: 'MODULE 5',
                 subtitle: 'ARCHITECTURE HARMONIQUE PRO',
                 lessons: [
                     {
@@ -1205,7 +1212,7 @@
             {
                 hidden: true,
                 id: 'mod-5',
-                title: 'MODULE 5',
+                title: 'MODULE 6',
                 subtitle: 'CONCEPTS DE SOLO AVANCÉS',
                 lessons: [
                     {
@@ -1243,7 +1250,7 @@
             {
                 hidden: true,
                 id: 'mod-6',
-                title: 'MODULE 6',
+                title: 'MODULE 7',
                 subtitle: 'FINALE — STORYTELLING ET PERFORMANCE',
                 lessons: [
                     {
@@ -1396,7 +1403,7 @@
 
             [...COURSE_DATA].reverse().forEach(module => {
                 if (module.hidden) return;
-                const isModuleLocked = module.id !== 'mod-1' && module.id !== 'mod-2';
+                const isModuleLocked = !['mod-1','mod-2','mod-h'].includes(module.id);
                 html += `
                     <div class="relative ${isModuleLocked ? 'disabled-module' : ''}">
                         <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-6 border-l-4 border-violet-500 pl-4">
@@ -1579,7 +1586,7 @@
         };
 
         window.toggleLesson = (lessonId, moduleId) => {
-            if (moduleId !== 'mod-1' && moduleId !== 'mod-2') return;
+            if (!['mod-1','mod-2','mod-h'].includes(moduleId)) return;
             if (expandedLessons.has(lessonId)) expandedLessons.delete(lessonId);
             else expandedLessons.add(lessonId);
             renderApp();
