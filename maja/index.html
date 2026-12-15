@@ -1157,6 +1157,24 @@
                             '<span><strong class="text-white">Substituer</strong> = même fonction, une tierce au-dessus ou en dessous.</span>'
                         ],
                         tasks: []
+                    },
+                    {
+                        id: 'm2-l23',
+                        title: 'Leçon 23 — The Chicken',
+                        description: 'Backing track basse — 92 bpm.',
+                        lessonVideo: { title: 'The Chicken — backing track basse, 92 bpm', url: 'https://drop.shareyourstuff.lol/drop/m/maja-the-chicken.mp4' },
+                        details: [
+                            'Grille : Bb7 × 8 · Eb7 × 2 · D7 · G7 · C7 × 3 · Break (16 mesures, en boucle).'
+                        ],
+                        tasks: [
+                            {
+                                id: 't2-23-1',
+                                text: 'Jouer sur le backing track.',
+                                videoLinks: [
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-the-chicken.mp4', inline: true, title: 'The Chicken — backing track basse, 92 bpm' }
+                                ]
+                            }
+                        ]
                     }
                 ]
             },
@@ -1291,7 +1309,7 @@
         // 2. STATE MANAGEMENT (Variable Storage)
         // ==========================================
         let completedTasks = new Set(JSON.parse(localStorage.getItem('maja_bass_progress_v2') || '[]'));
-        let expandedLessons = new Set(['m2-l21']);
+        let expandedLessons = new Set(['m2-l23']);
         let expandedTaskDetails = new Set();
         // Default photos for task t1-1-2
         const DEFAULT_PHOTOS = [
@@ -1361,7 +1379,7 @@
         // ==========================================
         // 3. RENDER LOGIC
         // ==========================================
-        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 21 en haut,
+        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 23 en haut,
         // Leçon 1 tout en bas). Les pratiques restent groupées juste après leur leçon parente.
         function orderLessonsForDisplay(lessons) {
             const groups = [];
@@ -1425,7 +1443,7 @@
                     }
                     
                     const isPractice = lesson.isPractice;
-                    const isCurrent = lesson.id === 'm2-l21';
+                    const isCurrent = lesson.id === 'm2-l23';
                     const isLessonLocked = !!lesson.locked;
                     const isExpanded = expandedLessons.has(lesson.id);
                     
