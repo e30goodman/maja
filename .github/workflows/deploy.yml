@@ -76,7 +76,40 @@ jobs:
         with:
           path: './pages-artifact'
       
+      # [claude] GitHub sometimes can't see a just-uploaded artifact ("No artifacts named github-pages"):
+      # wait, then retry the deploy up to 2 more times.
+      - name: Wait for artifact to be visible
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 600000
+          error_count: 30
+          reporting_interval: 10000
+
+      - name: Wait before retry
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry 1)
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 600000
+          error_count: 30
+          reporting_interval: 10000
+
+      - name: Wait before last retry
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 120
+
+      - name: Deploy to GitHub Pages (retry 2)
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           timeout: 600000
