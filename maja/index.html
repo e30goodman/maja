@@ -1175,6 +1175,39 @@
                                 ]
                             }
                         ]
+                    },
+                    {
+                        id: 'm2-l24',
+                        title: 'Leçon 24 — Fills en Konnakol',
+                        description: 'Licks / fills sur des groupements de 6, 8, puis 5 → 6.',
+                        details: [
+                            'Groupes de 6 : ta ki ta · ta ki ta.',
+                            'Groupes de 8 : ta ka di mi · ta ka jo nu.',
+                            'Groupes de 5, puis 6 à la fin : ta ka · ta ki ta.'
+                        ],
+                        tasks: [
+                            {
+                                id: 't2-24-1',
+                                text: 'Fill en groupes de 6.',
+                                videoLinks: [
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-konnakol-6.mp4', inline: true, title: 'Konnakol — groupes de 6' }
+                                ]
+                            },
+                            {
+                                id: 't2-24-2',
+                                text: 'Fill en groupes de 8.',
+                                videoLinks: [
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-konnakol-8.mp4', inline: true, title: 'Konnakol — groupes de 8' }
+                                ]
+                            },
+                            {
+                                id: 't2-24-3',
+                                text: 'Fill en groupes de 5, puis 6.',
+                                videoLinks: [
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-konnakol-5-6.mp4', inline: true, title: 'Konnakol — groupes de 5, puis 6' }
+                                ]
+                            }
+                        ]
                     }
                 ]
             },
@@ -1309,7 +1342,7 @@
         // 2. STATE MANAGEMENT (Variable Storage)
         // ==========================================
         let completedTasks = new Set(JSON.parse(localStorage.getItem('maja_bass_progress_v2') || '[]'));
-        let expandedLessons = new Set(['m2-l23']);
+        let expandedLessons = new Set(['m2-l24']);
         let expandedTaskDetails = new Set();
         // Default photos for task t1-1-2
         const DEFAULT_PHOTOS = [
@@ -1379,7 +1412,7 @@
         // ==========================================
         // 3. RENDER LOGIC
         // ==========================================
-        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 23 en haut,
+        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 24 en haut,
         // Leçon 1 tout en bas). Les pratiques restent groupées juste après leur leçon parente.
         function orderLessonsForDisplay(lessons) {
             const groups = [];
@@ -1443,7 +1476,7 @@
                     }
                     
                     const isPractice = lesson.isPractice;
-                    const isCurrent = lesson.id === 'm2-l23';
+                    const isCurrent = lesson.id === 'm2-l24';
                     const isLessonLocked = !!lesson.locked;
                     const isExpanded = expandedLessons.has(lesson.id);
                     
