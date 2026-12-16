@@ -16,12 +16,12 @@ CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Belmont-sur-Lausanne', 'Epali
 
 T = {
  'fr': dict(
-  file='promo.html', other='promo-en.html', locale='fr_CH',
+  file='promo.html', locale='fr_CH',
   title='Cours de basse à Lausanne et Pully (Vaud) | Artem Molodtsov',
   desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 50 CHF l'heure, à Pully ou à domicile.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Cours de basse à Lausanne et Pully',
-  sub='Professeur de guitare basse dans le canton de Vaud — débutants et avancés',
+  sub='Prof de basse (guitare basse, basse électrique) dans le canton de Vaud — débutants, adultes, avancés',
   video_title='Artem — professeur de basse à Lausanne, démonstration',
   categories='Styles et vidéos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
@@ -34,7 +34,7 @@ T = {
   preset_subject='Cours de basse — BassMastery', reply_label='E-mail de réponse',
   zone_title='Cours de basse autour de Lausanne', zone_intro='Élèves bienvenus de Lausanne et de toute la région\u00a0:',
   info_title='En bref',
-  info=[('map-pin','Où','Chez moi à Pully, aux portes de Lausanne, ou je me déplace chez toi. Élèves bienvenus de tout le canton de Vaud.'),
+  info=[('map-pin','Où','Chez moi à Pully, aux portes de Lausanne, ou cours de basse à domicile\u00a0: je me déplace chez toi. Élèves bienvenus de tout le canton de Vaud.'),
         ('wallet','Tarif','50 CHF le cours d\'une heure.'),
         ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
@@ -48,8 +48,9 @@ T = {
   other_text="Ma spécialité, c'est la basse. Mais si tu veux démarrer la guitare ou le finger drumming (pad de batterie), je t'apprends les bases : les premiers accords et rythmes, jouer en mesure, tes premiers morceaux — de quoi poser des fondations solides.",
   faq_title='Questions fréquentes',
   faq=[("Où ont lieu les cours de basse ?","Chez moi à Pully, juste à côté de Lausanne, ou chez toi : je me déplace dans la région lausannoise et le canton de Vaud. Écris-moi et on voit ensemble le lieu et l'horaire qui te conviennent."),
-       ("Combien coûte un cours de basse ?","50 CHF le cours d'une heure."),
-       ("Je n'ai jamais joué de basse. C'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
+       ("Quel est le prix d'un cours de basse ?","50 CHF le cours d'une heure."),
+       ("Les cours de basse sont-ils aussi pour les adultes ?","Oui. On peut commencer la basse à tout âge, et on avance à ton rythme."),
+       ("Cours de basse pour débutant : je n'ai jamais joué, c'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
        ("Quels styles peut-on travailler ?","Jazz, funk, fusion, metal, rock, improvisation et basse solo. On part toujours de la musique que tu aimes."),
        ("Est-ce que tu enseignes d'autres instruments ?","Ma spécialité est la basse. J'enseigne aussi les bases de la guitare et du finger drumming (pad de batterie) pour les débutants."),
        ("En quelle langue se passent les cours ?","En français, en anglais ou en russe, comme tu préfères."),
@@ -58,12 +59,12 @@ T = {
   job='Professeur de basse',
  ),
  'en': dict(
-  file='promo-en.html', other='promo.html', locale='en_GB',
+  file='promo-en.html', locale='en_GB',
   title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | Artem Molodtsov',
   desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. CHF 50 per hour, in Pully or at your home.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Bass Lessons in Lausanne & Pully',
-  sub='Bass guitar teacher in the canton of Vaud — beginners to advanced',
+  sub='Bass guitar teacher in the canton of Vaud — beginners, adults, advanced',
   video_title='Artem — bass teacher in Lausanne, playing demo',
   categories='Styles and videos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
@@ -91,13 +92,57 @@ T = {
   faq_title='Frequently asked questions',
   faq=[("Where do the bass lessons take place?","At my place in Pully, right next to Lausanne, or at your home: I travel around the Lausanne area and the canton of Vaud, Switzerland. Message me and we'll find a place and time that suit you."),
        ("How much does a bass lesson cost?","CHF 50 for a one-hour lesson."),
-       ("I've never played bass. Can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
+       ("Are the bass lessons also for adults?","Yes. You can start bass at any age, and we go at your pace."),
+       ("Bass lessons for beginners: can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
        ("Which styles can we work on?","Jazz, funk, fusion, metal, rock, improvisation and solo bass. We always start from the music you love."),
        ("Do you teach other instruments?","Bass is my speciality. I also teach guitar and finger drumming (drum pad) basics for beginners."),
        ("Which language are the lessons in?","English, French or Russian, whichever you prefer."),
        ("How do I get started?","Send me a message on WhatsApp or by email. We'll talk about your goals and book a first lesson.")],
   service_names=['Bass guitar lessons', 'Guitar lessons for beginners', 'Finger drumming (drum pad) lessons'],
   job='Bass guitar teacher',
+ ),
+ 'ru': dict(
+  file='promo-ru.html', locale='ru_RU',
+  title='Уроки бас-гитары в Лозанне и Пюйи (Во) | Артём Молодцов',
+  desc="Преподаватель бас-гитары в Пюйи, рядом с Лозанной (кантон Во, Швейцария). Уроки для начинающих и продолжающих: джаз, фанк, метал, рок, импровизация. 50 франков в час, в Пюйи или с выездом к ученику.",
+  eyebrow='BassMastery · Артём Молодцов',
+  h1='Уроки бас-гитары в Лозанне и Пюйи',
+  sub='Преподаватель бас-гитары в кантоне Во — начинающие, взрослые, продолжающие',
+  video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
+  categories='Стили и видео',
+  cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
+  whatsapp='Написать в WhatsApp',
+  wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
+  email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
+  email_send='Отправить письмо', email_sending='Отправка…',
+  email_success='Письмо отправлено. Спасибо, Артём скоро ответит.',
+  email_error='Не удалось отправить. Попробуйте ещё раз или напишите в WhatsApp.',
+  preset_subject='Уроки бас-гитары — BassMastery', reply_label='E-mail для ответа',
+  zone_title='Уроки бас-гитары вокруг Лозанны', zone_intro='Жду учеников из Лозанны и всего региона:',
+  info_title='Коротко',
+  info=[('map-pin','Где','У меня в Пюйи, рядом с Лозанной, или с выездом к ученику. Жду учеников со всего кантона Во.'),
+        ('wallet','Цена','50 франков (CHF) за урок в один час.'),
+        ('bar-chart-3','Уровни','От самого первого урока до продвинутого уровня.'),
+        ('music','Стили','Джаз, фанк, фьюжн, метал, рок, импровизация, соло-бас.'),
+        ('languages','Языки','Уроки на русском, французском или английском.')],
+  bio_title='Привет, я Артём!',
+  bio=["Неважно, держишь ли ты бас впервые или хочешь отточить свой грув — я помогу. За плечами больше 20 лет опыта: большие сцены и записанные альбомы. Теперь я хочу делиться этим с тобой.",
+       "Подход простой: идём в твоём темпе. Если ты начинаешь с нуля, разберём основы, чтобы освоиться с инструментом. Если опыт уже есть, займёмся более сложной техникой, чтобы игра стала свободной и выразительной. И всё это на музыке, которую ты любишь: уроки всегда подстроены под твой вкус — хочешь ли ты играть любимые песни или сочинять свои партии.",
+       "Помимо техники мы работаем над слухом и настроем. Учиться музыке бывает страшновато, поэтому я стараюсь, чтобы на уроках было спокойно и без давления — чтобы уходили зажимы и оставалось удовольствие от игры.",
+       "Я уверен, что музыкальные способности есть у каждого. Если такой подход тебе близок, напиши мне — обсудим твои цели!"],
+  other_title='Гитара и фингер-драмминг тоже',
+  other_text="Моя специализация — бас. Но если хочешь начать играть на гитаре или на драм-пэде (фингер-драмминг), я дам базу: первые аккорды и ритмы, игру в темп, первые песни — прочный фундамент.",
+  faq_title='Частые вопросы',
+  faq=[("Где проходят уроки бас-гитары?","У меня в Пюйи, рядом с Лозанной, или у тебя дома: выезжаю по Лозанне и кантону Во. Напиши мне, и мы подберём место и время."),
+       ("Сколько стоит урок бас-гитары?","50 франков (CHF) за урок в один час."),
+       ("Уроки подходят взрослым?","Да. Начать играть на басу можно в любом возрасте, идём в твоём темпе."),
+       ("Я никогда не играл на басу. Можно с нуля?","Да. Начинаем с основ — посадка, ритм, первые партии — и с самого начала играем настоящие песни."),
+       ("Какие стили можно изучать?","Джаз, фанк, фьюжн, метал, рок, импровизацию и соло-бас. Всегда отталкиваемся от музыки, которую ты любишь."),
+       ("Ты преподаёшь другие инструменты?","Моя специализация — бас. Ещё даю базу гитары и фингер-драмминга (драм-пэд) для начинающих."),
+       ("На каком языке проходят уроки?","На русском, французском или английском — как тебе удобнее."),
+       ("Как начать?","Напиши мне в WhatsApp или на почту. Обсудим цели и назначим первый урок.")],
+  service_names=['Уроки бас-гитары', 'Уроки гитары для начинающих', 'Уроки фингер-драмминга (драм-пэд)'],
+  job='Преподаватель бас-гитары',
  ),
 }
 
@@ -137,7 +182,7 @@ def build(lang, t):
     from urllib.parse import quote
     url = BASE + t['file']
     wa = f"https://api.whatsapp.com/send?phone={PHONE}&text={quote(t['wa_text'])}"
-    fr_cls, en_cls = (LANG_ON, LANG_OFF) if lang == 'fr' else (LANG_OFF, LANG_ON)
+    nav = '\n'.join(f'            <a href="./{T[l]["file"]}" hreflang="{l}" lang="{l}" class="{LANG_ON if l == lang else LANG_OFF}">{l.upper()}</a>' for l in T)
     cats = '\n'.join(f'                <a href="./promo/{slug}.html" class="{CHIP}">{e(name)}</a>' for slug, name in t['cats'])
     info = '\n'.join(f'''                <div class="flex gap-3"><i data-lucide="{ic}" class="w-5 h-5 mt-0.5 shrink-0 text-violet-300"></i><p><strong class="text-slate-100">{e(k)}.</strong> {e(v)}</p></div>''' for ic, k, v in t['info'])
     last = ' class="text-slate-200"'
@@ -160,6 +205,7 @@ def build(lang, t):
     <link rel="canonical" href="{url}" />
     <link rel="alternate" hreflang="fr" href="{BASE}promo.html" />
     <link rel="alternate" hreflang="en" href="{BASE}promo-en.html" />
+    <link rel="alternate" hreflang="ru" href="{BASE}promo-ru.html" />
     <link rel="alternate" hreflang="x-default" href="{BASE}promo.html" />
     <meta name="geo.region" content="CH-VD" />
     <meta name="geo.placename" content="Pully, Lausanne" />
@@ -193,8 +239,7 @@ def build(lang, t):
 
     <main class="relative z-10 max-w-md mx-auto px-4 py-10 md:py-14 flex flex-col items-center gap-8">
         <nav class="w-full flex justify-end gap-2" aria-label="Language">
-            <a href="./promo.html" hreflang="fr" lang="fr" class="{fr_cls}">FR</a>
-            <a href="./promo-en.html" hreflang="en" lang="en" class="{en_cls}">EN</a>
+{nav}
         </nav>
 
         <header class="w-full text-center space-y-2">

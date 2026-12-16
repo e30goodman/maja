@@ -15,4 +15,5 @@
 ## Pages
 - [Cours de basse à Lausanne et Pully (FR)](https://e30goodman.github.io/maja/promo.html)
 - [Bass lessons in Lausanne & Pully (EN)](https://e30goodman.github.io/maja/promo-en.html)
+- [Уроки бас-гитары в Лозанне и Пюйи (RU)](https://e30goodman.github.io/maja/promo-ru.html)
 - [Vidéos par style : jazz/funk](https://e30goodman.github.io/maja/promo/jazz-funk.html), [fusion](https://e30goodman.github.io/maja/promo/fusion.html), [metal](https://e30goodman.github.io/maja/promo/metal.html), [rock](https://e30goodman.github.io/maja/promo/rock.html), [improvisation](https://e30goodman.github.io/maja/promo/jam.html)

@@ -67,6 +67,7 @@ jobs:
           cp maja/public/promo.html pages-artifact/promo.html
           # [claude] SEO: English landing page, sitemap, llms.txt, search-engine verification files
           cp maja/public/promo-en.html pages-artifact/promo-en.html
+          cp maja/public/promo-ru.html pages-artifact/promo-ru.html
           cp maja/public/sitemap.xml pages-artifact/sitemap.xml
           cp maja/public/llms.txt pages-artifact/llms.txt
           cp maja/public/verify/* pages-artifact/ 2>/dev/null || true
