@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+# [claude] Builds the two static landing pages (FR + EN) so search engines and AI
+# crawlers read the full text without running JavaScript.
+#   python3 maja/tools/build_promo.py   ->  maja/public/promo.html, maja/public/promo-en.html
+# Edit the texts in T below, run, commit both outputs.
+import json, pathlib, html
+
+BASE = 'https://e30goodman.github.io/maja/'
+PHONE = '41782205262'
+OG_IMG = BASE + 'images/og-cours-basse-lausanne.png'
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'public'
+CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Renens', 'Prilly', 'Epalinges', 'Morges', 'Vevey', 'Montreux']
+
+T = {
+ 'fr': dict(
+  file='promo.html', other='promo-en.html', locale='fr_CH',
+  title='Cours de basse à Lausanne et Pully (Vaud) | BassMastery — Artem',
+  desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. En français ou en anglais.",
+  eyebrow='BassMastery · Artem',
+  h1='Cours de basse à Lausanne et Pully',
+  sub='Professeur de guitare basse dans le canton de Vaud — débutants et avancés',
+  video_title='Artem — professeur de basse à Lausanne, démonstration',
+  categories='Styles et vidéos',
+  cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
+  whatsapp='Écrire sur WhatsApp',
+  wa_text="Bonjour Artem, vos cours m'intéressent. Pourrions-nous en discuter ?",
+  email_toggle='Écrire par e-mail', email_from='Votre e-mail', email_subject='Sujet', email_body='Message',
+  email_send="Envoyer l'e-mail", email_sending='Envoi en cours…',
+  email_success='E-mail envoyé. Merci, Artem vous répondra bientôt.',
+  email_error="Erreur d'envoi. Réessayez ou utilisez WhatsApp.",
+  preset_subject='Cours de basse — BassMastery', reply_label='E-mail de réponse',
+  info_title='En bref',
+  info=[('map-pin','Où','Basé à Pully, aux portes de Lausanne. Élèves bienvenus de Lausanne, Lutry, Paudex, Renens, Morges, Vevey, Montreux et de tout le canton de Vaud.'),
+        ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
+        ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
+        ('languages','Langues','Cours en français ou en anglais.')],
+  bio_title='Salut, je suis Artem !',
+  bio=["Que tu n'aies jamais touché une basse ou que tu cherches à perfectionner ton groove, je suis là pour t'accompagner. Avec plus de 20 ans d'expérience, j'ai eu la chance de jouer sur de grandes scènes et d'enregistrer des albums. Aujourd'hui, je souhaite partager cette passion avec toi.",
+       "Mon approche est simple : on avance à ton rythme. Si tu débutes, nous verrons ensemble les bases pour te familiariser avec l'instrument. Si tu as déjà de l'expérience, nous explorerons des techniques plus avancées pour rendre ton jeu fluide et expressif. Le tout, en jouant la musique que tu aimes : mes leçons sont toujours adaptées à tes goûts, que tu veuilles reprendre tes morceaux préférés ou composer tes propres lignes.",
+       "Au-delà de la technique, nous travaillerons l'oreille musicale et l'état d'esprit. Apprendre la musique peut parfois être intimidant, c'est pourquoi je m'efforce de créer un environnement détendu, sans pression, pour que tu puisses surmonter les blocages et simplement profiter du voyage.",
+       "Je suis persuadé que chacun a un potentiel musical à exploiter. Si mon approche te parle, n'hésite pas à m'envoyer un message pour qu'on discute de tes objectifs !"],
+  other_title='Guitare et finger drumming aussi',
+  other_text="Ma spécialité, c'est la basse. Mais si tu veux démarrer la guitare ou le finger drumming (pad de batterie), je t'apprends les bases : les premiers accords et rythmes, jouer en mesure, tes premiers morceaux — de quoi poser des fondations solides.",
+  faq_title='Questions fréquentes',
+  faq=[("Où ont lieu les cours de basse ?","Je suis basé à Pully, juste à côté de Lausanne, dans le canton de Vaud. Écris-moi et on voit ensemble le lieu et l'horaire qui te conviennent."),
+       ("Je n'ai jamais joué de basse. C'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
+       ("Quels styles peut-on travailler ?","Jazz, funk, fusion, metal, rock, improvisation et basse solo. On part toujours de la musique que tu aimes."),
+       ("Est-ce que tu enseignes d'autres instruments ?","Ma spécialité est la basse. J'enseigne aussi les bases de la guitare et du finger drumming (pad de batterie) pour les débutants."),
+       ("En quelle langue se passent les cours ?","En français ou en anglais, comme tu préfères."),
+       ("Comment commencer ?","Envoie-moi un message sur WhatsApp ou par e-mail. On discute de tes objectifs et on fixe un premier cours.")],
+  service_names=['Cours de basse', 'Cours de guitare pour débutants', 'Cours de finger drumming (pad)'],
+  job='Professeur de basse',
+ ),
+ 'en': dict(
+  file='promo-en.html', other='promo.html', locale='en_GB',
+  title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | BassMastery — Artem',
+  desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. In English or French.",
+  eyebrow='BassMastery · Artem',
+  h1='Bass Lessons in Lausanne & Pully',
+  sub='Bass guitar teacher in the canton of Vaud — beginners to advanced',
+  video_title='Artem — bass teacher in Lausanne, playing demo',
+  categories='Styles and videos',
+  cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
+  whatsapp='Message on WhatsApp',
+  wa_text='Hi Artem, your lessons interest me. Could we discuss the details?',
+  email_toggle='Write by email', email_from='Your email', email_subject='Subject', email_body='Message',
+  email_send='Send email', email_sending='Sending…',
+  email_success='Email sent. Thanks — Artem will reply soon.',
+  email_error='Could not send. Please try again or use WhatsApp.',
+  preset_subject='Bass lessons — BassMastery', reply_label='Reply-to email',
+  info_title='At a glance',
+  info=[('map-pin','Where','Based in Pully, right next to Lausanne. Students welcome from Lausanne, Lutry, Paudex, Renens, Morges, Vevey, Montreux and all of the canton of Vaud.'),
+        ('bar-chart-3','Levels','From your very first lesson to advanced.'),
+        ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, solo bass.'),
+        ('languages','Languages','Lessons in English or French.')],
+  bio_title="Hi, I'm Artem!",
+  bio=["Whether you've never picked up a bass before or you're looking to refine your skills, I'm here to help you find your groove. With over 20 years of experience as a musician, I've had the chance to play on big stages and record albums. Now, I want to share that passion with you.",
+       "My approach is simple: we go at your own pace. If you're a beginner, we'll cover the basics to get you comfortable with the instrument. If you already have some experience, we'll explore more advanced techniques to make your playing fluid and expressive. We'll do all this while playing the music you love — my lessons are always tailored to your interests, whether you want to cover your favorite songs or compose your own basslines.",
+       "Beyond technique, we'll work on essentials like ear training and mindset. Learning music can sometimes feel intimidating, which is why I strive to create a comfortable, pressure-free environment where you can overcome mental blocks and simply enjoy the musical journey.",
+       "I truly believe everyone has musical potential waiting to be tapped into. If this approach resonates with you, don't hesitate to send me a quick message so we can chat about your goals!"],
+  other_title='Guitar and finger drumming too',
+  other_text="Bass is my speciality. But if you want to start guitar or finger drumming (drum pad), I'll teach you the basics: first chords and rhythms, playing in time, your first songs — a solid foundation to build on.",
+  faq_title='Frequently asked questions',
+  faq=[("Where do the bass lessons take place?","I'm based in Pully, right next to Lausanne, in the canton of Vaud, Switzerland. Message me and we'll find a place and time that suit you."),
+       ("I've never played bass. Can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
+       ("Which styles can we work on?","Jazz, funk, fusion, metal, rock, improvisation and solo bass. We always start from the music you love."),
+       ("Do you teach other instruments?","Bass is my speciality. I also teach guitar and finger drumming (drum pad) basics for beginners."),
+       ("Which language are the lessons in?","English or French, whichever you prefer."),
+       ("How do I get started?","Send me a message on WhatsApp or by email. We'll talk about your goals and book a first lesson.")],
+  service_names=['Bass guitar lessons', 'Guitar lessons for beginners', 'Finger drumming (drum pad) lessons'],
+  job='Bass guitar teacher',
+ ),
+}
+
+def e(s): return html.escape(s, quote=True)
+
+def jsonld(lang, t):
+    url = BASE + t['file']
+    biz = BASE + '#bassmastery'
+    return json.dumps({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {'@type': 'ProfessionalService', '@id': biz, 'name': 'BassMastery — ' + t['h1'],
+         'alternateName': 'BassMastery', 'description': t['desc'], 'url': url, 'image': OG_IMG,
+         'telephone': '+' + PHONE,
+         'address': {'@type': 'PostalAddress', 'addressLocality': 'Pully', 'postalCode': '1009', 'addressRegion': 'VD', 'addressCountry': 'CH'},
+         'geo': {'@type': 'GeoCoordinates', 'latitude': 46.5103, 'longitude': 6.6618},
+         'areaServed': [{'@type': 'City', 'name': c} for c in CITIES] + [{'@type': 'AdministrativeArea', 'name': 'Canton de Vaud'}],
+         'knowsLanguage': ['fr', 'en'],
+         'founder': {'@type': 'Person', '@id': BASE + '#artem', 'name': 'Artem', 'jobTitle': t['job'],
+                     'knowsAbout': ['Bass guitar', 'Jazz', 'Funk', 'Fusion', 'Metal', 'Rock', 'Improvisation'],
+                     'knowsLanguage': ['fr', 'en'], 'workLocation': {'@type': 'Place', 'name': 'Pully, Vaud, Switzerland'}},
+         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': t['categories'],
+            'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'areaServed': 'Lausanne, Pully, Vaud'}} for n in t['service_names']]},
+         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+' + PHONE, 'availableLanguage': ['French', 'English'],
+                          'url': 'https://wa.me/' + PHONE}},
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'about': {'@id': biz}},
+        {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,
+         'mainEntity': [{'@type': 'Question', 'name': q.replace(' ', ' '), 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace(' ', ' ')}} for q, a in t['faq']]},
+      ]}, ensure_ascii=False, indent=1)
+
+CHIP = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-violet-600/20 text-violet-200 border border-violet-500/40 hover:bg-violet-600/30 hover:border-violet-400/60 transition-colors'
+CARD = 'w-full rounded-2xl border border-slate-700 bg-slate-900/60 px-5 py-6'
+LANG_ON = 'lang-btn-active px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest border border-slate-600 text-slate-300 transition-colors'
+LANG_OFF = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest border border-slate-600 text-slate-400 hover:text-slate-200 transition-colors'
+
+def build(lang, t):
+    from urllib.parse import quote
+    url = BASE + t['file']
+    wa = f"https://api.whatsapp.com/send?phone={PHONE}&text={quote(t['wa_text'])}"
+    fr_cls, en_cls = (LANG_ON, LANG_OFF) if lang == 'fr' else (LANG_OFF, LANG_ON)
+    cats = '\n'.join(f'                <a href="./promo/{slug}.html" class="{CHIP}">{e(name)}</a>' for slug, name in t['cats'])
+    info = '\n'.join(f'''                <div class="flex gap-3"><i data-lucide="{ic}" class="w-5 h-5 mt-0.5 shrink-0 text-violet-300"></i><p><strong class="text-slate-100">{e(k)}.</strong> {e(v)}</p></div>''' for ic, k, v in t['info'])
+    last = ' class="text-slate-200"'
+    bio = '\n'.join(f'            <p{last if i == len(t["bio"]) - 1 else ""}>{e(p)}</p>' for i, p in enumerate(t['bio']))
+    faq = '\n'.join(f'''            <details class="group border-t border-slate-700/70 py-3 first:border-t-0">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-slate-100"><h3 class="text-sm">{e(q)}</h3><i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"></i></summary>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">{e(a)}</p>
+            </details>''' for q, a in t['faq'])
+    js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label')}, ensure_ascii=False)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- [claude] Generated by maja/tools/build_promo.py — edit the texts there, not here. -->
+    <title>{e(t['title'])}</title>
+    <meta name="description" content="{e(t['desc'])}" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="{url}" />
+    <link rel="alternate" hreflang="fr" href="{BASE}promo.html" />
+    <link rel="alternate" hreflang="en" href="{BASE}promo-en.html" />
+    <link rel="alternate" hreflang="x-default" href="{BASE}promo.html" />
+    <meta name="geo.region" content="CH-VD" />
+    <meta name="geo.placename" content="Pully, Lausanne" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BassMastery" />
+    <meta property="og:locale" content="{t['locale']}" />
+    <meta property="og:title" content="{e(t['title'])}" />
+    <meta property="og:description" content="{e(t['desc'])}" />
+    <meta property="og:url" content="{url}" />
+    <meta property="og:image" content="{OG_IMG}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{jsonld(lang, t)}
+    </script>
+    <script src="./js/analytics-config.js"></script>
+    <script src="./js/analytics.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {{ font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }}
+      .lang-btn-active {{ background: rgba(124, 58, 237, 0.35); border-color: rgba(167, 139, 250, 0.55); color: #e9d5ff; }}
+      summary::-webkit-details-marker {{ display: none; }}
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-900/20 blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-violet-900/20 blur-[100px]"></div>
+    </div>
+
+    <main class="relative z-10 max-w-md mx-auto px-4 py-10 md:py-14 flex flex-col items-center gap-8">
+        <nav class="w-full flex justify-end gap-2" aria-label="Language">
+            <a href="./promo.html" hreflang="fr" lang="fr" class="{fr_cls}">FR</a>
+            <a href="./promo-en.html" hreflang="en" lang="en" class="{en_cls}">EN</a>
+        </nav>
+
+        <header class="w-full text-center space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-violet-400">{e(t['eyebrow'])}</p>
+            <h1 class="text-2xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-violet-200 to-blue-200">{e(t['h1'])}</h1>
+            <p class="text-sm text-slate-400">{e(t['sub'])}</p>
+        </header>
+
+        <div class="w-full rounded-2xl overflow-hidden border border-slate-700 shadow-2xl shadow-violet-900/20 bg-black aspect-[9/16]">
+            <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/w5RbbqGoh0Q?rel=0&modestbranding=1"
+                title="{e(t['video_title'])}"
+                loading="lazy"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+        </div>
+
+        <section class="w-full space-y-3">
+            <h2 class="text-center text-xs font-bold uppercase tracking-widest text-slate-500">{e(t['categories'])}</h2>
+            <div class="flex flex-wrap justify-center gap-2">
+{cats}
+            </div>
+        </section>
+
+        <div class="w-full space-y-3">
+            <a
+                id="whatsapp-cta"
+                data-track="whatsapp_click"
+                data-track-label="main_cta"
+                href="{e(wa)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-emerald-400/30"
+            >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>{e(t['whatsapp'])}</span>
+            </a>
+
+            <button
+                type="button"
+                id="email-toggle"
+                data-track="email_open"
+                data-track-label="main_cta"
+                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white shadow-lg shadow-violet-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-violet-400/30"
+            >
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                <span>{e(t['email_toggle'])}</span>
+                <i data-lucide="chevron-down" id="email-chevron" class="w-4 h-4 ml-1 transition-transform"></i>
+            </button>
+
+            <div id="email-form-panel" class="hidden w-full rounded-2xl border border-slate-700 bg-slate-900/70 p-4 space-y-3">
+                <form id="email-form" class="space-y-3">
+                    <div>
+                        <label for="email-from" class="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">{e(t['email_from'])}</label>
+                        <input type="email" id="email-from" required autocomplete="email" class="w-full px-3 py-2.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500" />
+                    </div>
+                    <div>
+                        <label for="email-subject" class="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">{e(t['email_subject'])}</label>
+                        <input type="text" id="email-subject" required value="{e(t['preset_subject'])}" class="w-full px-3 py-2.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500" />
+                    </div>
+                    <div>
+                        <label for="email-body" class="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">{e(t['email_body'])}</label>
+                        <textarea id="email-body" required rows="4" class="w-full px-3 py-2.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-sm resize-y focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500">{e(t['wa_text'])}</textarea>
+                    </div>
+                    <button type="submit" id="email-send-btn" class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold text-sm uppercase tracking-wide bg-violet-600 hover:bg-violet-500 disabled:opacity-60 disabled:cursor-not-allowed text-white border border-violet-400/30 transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span id="email-send-label">{e(t['email_send'])}</span>
+                    </button>
+                    <p id="email-error-status" class="hidden text-center text-sm rounded-lg px-3 py-2 bg-red-900/40 text-red-200 border border-red-500/40"></p>
+                </form>
+                <p id="email-success-banner" class="hidden text-center text-sm rounded-lg px-4 py-4 bg-emerald-900/40 text-emerald-200 border border-emerald-500/40"></p>
+            </div>
+        </div>
+
+        <section class="{CARD} space-y-3 text-sm text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-100">{e(t['info_title'])}</h2>
+{info}
+        </section>
+
+        <section id="bio-section" class="{CARD} space-y-4 text-sm text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-100">{e(t['bio_title'])}</h2>
+{bio}
+        </section>
+
+        <section class="{CARD} space-y-3 text-sm text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-100">{e(t['other_title'])}</h2>
+            <p>{e(t['other_text'])}</p>
+        </section>
+
+        <section id="faq" class="{CARD}">
+            <h2 class="text-lg font-bold text-slate-100 mb-2">{e(t['faq_title'])}</h2>
+{faq}
+        </section>
+
+        <footer class="w-full text-center text-xs text-slate-500">BassMastery · Artem · Pully – Lausanne – Vaud</footer>
+    </main>
+
+    <script>
+      const L = {js};
+      const EMAIL_TO = 'e30goodman@gmail.com';
+      const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${{EMAIL_TO}}`;
+      const $ = (id) => document.getElementById(id);
+      const emailPanel = $('email-form-panel'), emailChevron = $('email-chevron'), emailForm = $('email-form');
+      const emailFromInput = $('email-from'), emailSubjectInput = $('email-subject'), emailBodyInput = $('email-body');
+      const emailSendBtn = $('email-send-btn'), emailErrorStatus = $('email-error-status'), emailSuccessBanner = $('email-success-banner');
+      let emailSuccessTimer = null;
+
+      const resetEmailPanel = () => {{
+        if (emailSuccessTimer) {{ clearTimeout(emailSuccessTimer); emailSuccessTimer = null; }}
+        emailForm.classList.remove('hidden');
+        emailSuccessBanner.classList.add('hidden');
+        emailErrorStatus.classList.add('hidden');
+      }};
+      const applyEmailPresets = () => {{ emailSubjectInput.value = L.preset_subject; emailBodyInput.value = L.wa_text; }};
+
+      $('email-toggle').addEventListener('click', () => {{
+        if (!emailPanel.classList.contains('hidden')) {{
+          emailPanel.classList.add('hidden');
+          emailChevron.classList.remove('rotate-180');
+          resetEmailPanel();
+          return;
+        }}
+        resetEmailPanel();
+        emailPanel.classList.remove('hidden');
+        emailChevron.classList.add('rotate-180');
+        emailFromInput.focus();
+      }});
+
+      emailForm.addEventListener('submit', async (event) => {{
+        event.preventDefault();
+        const from = emailFromInput.value.trim(), subject = emailSubjectInput.value.trim(), body = emailBodyInput.value.trim();
+        if (!from || !subject || !body) return;
+        emailSendBtn.disabled = true;
+        emailErrorStatus.classList.add('hidden');
+        const sendLabel = $('email-send-label');
+        sendLabel.textContent = L.email_sending;
+        try {{
+          const response = await fetch(FORMSUBMIT_URL, {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+            body: JSON.stringify({{ email: from, _replyto: from, _subject: subject, message: `${{body}}\\n\\n---\\n${{L.reply_label}}: ${{from}}`, _captcha: 'false', _template: 'table' }})
+          }});
+          if (!response.ok) throw new Error('send failed');
+          if (typeof majaTrack === 'function') majaTrack('email_submit', {{ event_category: 'promo', event_label: 'main_cta' }});
+          emailForm.classList.add('hidden');
+          emailSuccessBanner.textContent = L.email_success;
+          emailSuccessBanner.classList.remove('hidden');
+          emailSuccessTimer = setTimeout(() => {{
+            emailPanel.classList.add('hidden');
+            emailChevron.classList.remove('rotate-180');
+            resetEmailPanel();
+          }}, 5000);
+          applyEmailPresets();
+          emailFromInput.value = '';
+        }} catch (_) {{
+          emailErrorStatus.textContent = L.email_error;
+          emailErrorStatus.classList.remove('hidden');
+        }} finally {{
+          emailSendBtn.disabled = false;
+          sendLabel.textContent = L.email_send;
+        }}
+      }});
+
+      lucide.createIcons();
+    </script>
+</body>
+</html>
+'''
+
+if __name__ == '__main__':
+    for lang, t in T.items():
+        (OUT / t['file']).write_text(build(lang, t), encoding='utf-8')
+        print('wrote', t['file'])
