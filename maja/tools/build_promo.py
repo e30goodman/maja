@@ -17,9 +17,9 @@ CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Belmont-sur-Lausanne', 'Epali
 T = {
  'fr': dict(
   file='promo.html', other='promo-en.html', locale='fr_CH',
-  title='Cours de basse à Lausanne et Pully (Vaud) | BassMastery — Artem',
+  title='Cours de basse à Lausanne et Pully (Vaud) | Artem Molodtsov',
   desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 50 CHF l'heure, à Pully ou à domicile.",
-  eyebrow='BassMastery · Artem',
+  eyebrow='BassMastery · Artem Molodtsov',
   h1='Cours de basse à Lausanne et Pully',
   sub='Professeur de guitare basse dans le canton de Vaud — débutants et avancés',
   video_title='Artem — professeur de basse à Lausanne, démonstration',
@@ -38,7 +38,7 @@ T = {
         ('wallet','Tarif','50 CHF le cours d\'une heure.'),
         ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
-        ('languages','Langues','Cours en français ou en anglais.')],
+        ('languages','Langues','Cours en français, en anglais ou en russe.')],
   bio_title='Salut, je suis Artem !',
   bio=["Que tu n'aies jamais touché une basse ou que tu cherches à perfectionner ton groove, je suis là pour t'accompagner. Avec plus de 20 ans d'expérience, j'ai eu la chance de jouer sur de grandes scènes et d'enregistrer des albums. Aujourd'hui, je souhaite partager cette passion avec toi.",
        "Mon approche est simple : on avance à ton rythme. Si tu débutes, nous verrons ensemble les bases pour te familiariser avec l'instrument. Si tu as déjà de l'expérience, nous explorerons des techniques plus avancées pour rendre ton jeu fluide et expressif. Le tout, en jouant la musique que tu aimes : mes leçons sont toujours adaptées à tes goûts, que tu veuilles reprendre tes morceaux préférés ou composer tes propres lignes.",
@@ -52,16 +52,16 @@ T = {
        ("Je n'ai jamais joué de basse. C'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
        ("Quels styles peut-on travailler ?","Jazz, funk, fusion, metal, rock, improvisation et basse solo. On part toujours de la musique que tu aimes."),
        ("Est-ce que tu enseignes d'autres instruments ?","Ma spécialité est la basse. J'enseigne aussi les bases de la guitare et du finger drumming (pad de batterie) pour les débutants."),
-       ("En quelle langue se passent les cours ?","En français ou en anglais, comme tu préfères."),
+       ("En quelle langue se passent les cours ?","En français, en anglais ou en russe, comme tu préfères."),
        ("Comment commencer ?","Envoie-moi un message sur WhatsApp ou par e-mail. On discute de tes objectifs et on fixe un premier cours.")],
   service_names=['Cours de basse', 'Cours de guitare pour débutants', 'Cours de finger drumming (pad)'],
   job='Professeur de basse',
  ),
  'en': dict(
   file='promo-en.html', other='promo.html', locale='en_GB',
-  title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | BassMastery — Artem',
+  title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | Artem Molodtsov',
   desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. CHF 50 per hour, in Pully or at your home.",
-  eyebrow='BassMastery · Artem',
+  eyebrow='BassMastery · Artem Molodtsov',
   h1='Bass Lessons in Lausanne & Pully',
   sub='Bass guitar teacher in the canton of Vaud — beginners to advanced',
   video_title='Artem — bass teacher in Lausanne, playing demo',
@@ -80,7 +80,7 @@ T = {
         ('wallet','Price','CHF 50 for a one-hour lesson.'),
         ('bar-chart-3','Levels','From your very first lesson to advanced.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, solo bass.'),
-        ('languages','Languages','Lessons in English or French.')],
+        ('languages','Languages','Lessons in English, French or Russian.')],
   bio_title="Hi, I'm Artem!",
   bio=["Whether you've never picked up a bass before or you're looking to refine your skills, I'm here to help you find your groove. With over 20 years of experience as a musician, I've had the chance to play on big stages and record albums. Now, I want to share that passion with you.",
        "My approach is simple: we go at your own pace. If you're a beginner, we'll cover the basics to get you comfortable with the instrument. If you already have some experience, we'll explore more advanced techniques to make your playing fluid and expressive. We'll do all this while playing the music you love — my lessons are always tailored to your interests, whether you want to cover your favorite songs or compose your own basslines.",
@@ -94,7 +94,7 @@ T = {
        ("I've never played bass. Can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
        ("Which styles can we work on?","Jazz, funk, fusion, metal, rock, improvisation and solo bass. We always start from the music you love."),
        ("Do you teach other instruments?","Bass is my speciality. I also teach guitar and finger drumming (drum pad) basics for beginners."),
-       ("Which language are the lessons in?","English or French, whichever you prefer."),
+       ("Which language are the lessons in?","English, French or Russian, whichever you prefer."),
        ("How do I get started?","Send me a message on WhatsApp or by email. We'll talk about your goals and book a first lesson.")],
   service_names=['Bass guitar lessons', 'Guitar lessons for beginners', 'Finger drumming (drum pad) lessons'],
   job='Bass guitar teacher',
@@ -109,19 +109,19 @@ def jsonld(lang, t):
     return json.dumps({
       '@context': 'https://schema.org',
       '@graph': [
-        {'@type': 'ProfessionalService', '@id': biz, 'name': 'BassMastery — ' + t['h1'],
+        {'@type': 'ProfessionalService', '@id': biz, 'name': 'BassMastery — Artem Molodtsov',
          'alternateName': 'BassMastery', 'description': t['desc'], 'url': url, 'image': OG_IMG,
          'telephone': '+' + PHONE, 'priceRange': 'CHF 50',
          'address': {'@type': 'PostalAddress', 'addressLocality': 'Pully', 'postalCode': '1009', 'addressRegion': 'VD', 'addressCountry': 'CH'},
          'geo': {'@type': 'GeoCoordinates', 'latitude': 46.5103, 'longitude': 6.6618},
          'areaServed': [{'@type': 'City', 'name': c} for c in CITIES] + [{'@type': 'AdministrativeArea', 'name': 'Canton de Vaud'}],
-         'knowsLanguage': ['fr', 'en'],
-         'founder': {'@type': 'Person', '@id': BASE + '#artem', 'name': 'Artem', 'jobTitle': t['job'],
+         'knowsLanguage': ['fr', 'en', 'ru'],
+         'founder': {'@type': 'Person', '@id': BASE + '#artem', 'name': 'Artem Molodtsov', 'givenName': 'Artem', 'familyName': 'Molodtsov', 'jobTitle': t['job'],
                      'knowsAbout': ['Bass guitar', 'Jazz', 'Funk', 'Fusion', 'Metal', 'Rock', 'Improvisation'],
-                     'knowsLanguage': ['fr', 'en'], 'workLocation': {'@type': 'Place', 'name': 'Pully, Vaud, Switzerland'}},
+                     'knowsLanguage': ['fr', 'en', 'ru'], 'workLocation': {'@type': 'Place', 'name': 'Pully, Vaud, Switzerland'}},
          'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': t['categories'],
             'itemListElement': [{'@type': 'Offer', 'price': '50', 'priceCurrency': 'CHF', 'description': '60 min', 'itemOffered': {'@type': 'Service', 'name': n, 'areaServed': 'Lausanne, Pully, Vaud'}} for n in t['service_names']]},
-         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+' + PHONE, 'availableLanguage': ['French', 'English'],
+         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+' + PHONE, 'availableLanguage': ['French', 'English', 'Russian'],
                           'url': 'https://wa.me/' + PHONE}},
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'about': {'@id': biz}},
         {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,
@@ -300,7 +300,7 @@ def build(lang, t):
 {faq}
         </section>
 
-        <footer class="w-full text-center text-xs text-slate-500">BassMastery · Artem · Pully – Lausanne – Vaud</footer>
+        <footer class="w-full text-center text-xs text-slate-500">BassMastery · Artem Molodtsov · Pully – Lausanne – Vaud</footer>
     </main>
 
     <script>
