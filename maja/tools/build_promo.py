@@ -9,7 +9,10 @@ BASE = 'https://e30goodman.github.io/maja/'
 PHONE = '41782205262'
 OG_IMG = BASE + 'images/og-cours-basse-lausanne.png'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'public'
-CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Renens', 'Prilly', 'Epalinges', 'Morges', 'Vevey', 'Montreux']
+CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Belmont-sur-Lausanne', 'Epalinges', 'Le Mont-sur-Lausanne', 'Prilly', 'Renens',
+          'Crissier', 'Ecublens', 'Chavannes-près-Renens', 'Bussigny', 'Saint-Sulpice', 'Cheseaux-sur-Lausanne', 'Romanel-sur-Lausanne',
+          'Savigny', 'Cully', 'Chexbres', 'Morges', 'Vevey', 'La Tour-de-Peilz', 'Montreux', 'Rolle', 'Gland', 'Nyon',
+          'Cossonay', 'Echallens', 'Oron', 'Yverdon-les-Bains', 'Aigle']
 
 T = {
  'fr': dict(
@@ -29,8 +32,9 @@ T = {
   email_success='E-mail envoyé. Merci, Artem vous répondra bientôt.',
   email_error="Erreur d'envoi. Réessayez ou utilisez WhatsApp.",
   preset_subject='Cours de basse — BassMastery', reply_label='E-mail de réponse',
+  zone_title='Cours de basse autour de Lausanne', zone_intro='Élèves bienvenus de Lausanne et de toute la région\u00a0:',
   info_title='En bref',
-  info=[('map-pin','Où','Basé à Pully, aux portes de Lausanne. Élèves bienvenus de Lausanne, Lutry, Paudex, Renens, Morges, Vevey, Montreux et de tout le canton de Vaud.'),
+  info=[('map-pin','Où','Basé à Pully, aux portes de Lausanne. Élèves bienvenus de tout le canton de Vaud.'),
         ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
         ('languages','Langues','Cours en français ou en anglais.')],
@@ -68,8 +72,9 @@ T = {
   email_success='Email sent. Thanks — Artem will reply soon.',
   email_error='Could not send. Please try again or use WhatsApp.',
   preset_subject='Bass lessons — BassMastery', reply_label='Reply-to email',
+  zone_title='Bass lessons around Lausanne', zone_intro='Students welcome from Lausanne and the whole region:',
   info_title='At a glance',
-  info=[('map-pin','Where','Based in Pully, right next to Lausanne. Students welcome from Lausanne, Lutry, Paudex, Renens, Morges, Vevey, Montreux and all of the canton of Vaud.'),
+  info=[('map-pin','Where','Based in Pully, right next to Lausanne. Students welcome from all over the canton of Vaud.'),
         ('bar-chart-3','Levels','From your very first lesson to advanced.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, solo bass.'),
         ('languages','Languages','Lessons in English or French.')],
@@ -137,6 +142,7 @@ def build(lang, t):
                 <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-slate-100"><h3 class="text-sm">{e(q)}</h3><i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"></i></summary>
                 <p class="mt-2 text-sm text-slate-300 leading-relaxed">{e(a)}</p>
             </details>''' for q, a in t['faq'])
+    zone = '\n'.join(f'                <li class="px-2.5 py-1 rounded-lg text-xs bg-slate-800/80 border border-slate-700 text-slate-300">{e(c)}</li>' for c in CITIES)
     js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label')}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -275,6 +281,14 @@ def build(lang, t):
         <section class="{CARD} space-y-3 text-sm text-slate-300 leading-relaxed">
             <h2 class="text-lg font-bold text-slate-100">{e(t['other_title'])}</h2>
             <p>{e(t['other_text'])}</p>
+        </section>
+
+        <section id="zone" class="{CARD} space-y-3 text-sm text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-100">{e(t['zone_title'])}</h2>
+            <p>{e(t['zone_intro'])}</p>
+            <ul class="flex flex-wrap gap-1.5">
+{zone}
+            </ul>
         </section>
 
         <section id="faq" class="{CARD}">
