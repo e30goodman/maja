@@ -117,7 +117,7 @@ T = {
   video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
   categories='Стили и видео',
   cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
-  book='Записаться на урок', book_hint='60 минут · 60 франков · в Пюйи, у тебя дома или онлайн', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
+  book='Записаться', book_hint='60 минут · 60 франков · в Пюйи, у тебя дома или онлайн', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
   whatsapp='Написать в WhatsApp',
   wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
   email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
@@ -237,6 +237,16 @@ def build(lang, t):
     <style>
       body {{ font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }}
       .lang-btn-active {{ background: rgba(124, 58, 237, 0.35); border-color: rgba(167, 139, 250, 0.55); color: #e9d5ff; }}
+      /* booking button: gold, running lights, a shine passing over it */
+      .jackpot {{ position: relative; width: 100%; padding: 9px; border-radius: 20px; background: linear-gradient(180deg, #b91c1c, #6b0f0f); box-shadow: 0 0 34px rgba(251, 191, 36, .45), 0 12px 28px rgba(0, 0, 0, .5); animation: jackpot-glow 1.6s ease-in-out infinite alternate; transition: transform .12s; }}
+      .jackpot:active {{ transform: scale(.97); }}
+      .jackpot::before {{ content: ''; position: absolute; inset: 0; border-radius: 20px; padding: 9px; background: radial-gradient(circle, #fff7cc 0 2px, #fbbf24 2.4px, transparent 3.4px) 0 0 / 15px 9px; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: jackpot-lights .7s steps(2) infinite; }}
+      .jackpot span {{ position: relative; display: block; overflow: hidden; padding: 22px 12px; border-radius: 13px; font-size: 1.45rem; line-height: 1.15; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #4a1206; text-shadow: 0 1px 0 rgba(255, 255, 255, .55); background: linear-gradient(180deg, #fff3b0 0%, #fcd34d 38%, #f59e0b 62%, #fbbf24 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .8), inset 0 -4px 0 rgba(146, 64, 14, .45); }}
+      .jackpot span::after {{ content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 32%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent); animation: jackpot-shine 2.6s ease-in-out infinite; }}
+      @keyframes jackpot-glow {{ to {{ box-shadow: 0 0 58px rgba(251, 191, 36, .8), 0 12px 28px rgba(0, 0, 0, .5); }} }}
+      @keyframes jackpot-lights {{ to {{ background-position: 15px 0; }} }}
+      @keyframes jackpot-shine {{ 55%, 100% {{ left: 125%; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .jackpot, .jackpot::before, .jackpot span::after {{ animation: none; }} }}
       summary::-webkit-details-marker {{ display: none; }}
     </style>
 </head>
@@ -277,21 +287,19 @@ def build(lang, t):
         </section>
 
         <div class="w-full space-y-3">
-            <section id="book" class="w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3 scroll-mt-4">
-                <div class="text-center">
-                    <h2 class="text-lg font-bold text-slate-100">{e(t['book'])}</h2>
-                    <p class="text-sm text-slate-400">{e(t['book_hint'])}</p>
-                </div>
+            <section id="book" class="w-full space-y-3 scroll-mt-4">
+                <button type="button" id="book-open" aria-expanded="false" aria-controls="book-panel" data-track="booking_open" data-track-label="main_cta" class="jackpot"><span>{e(t['book'])}</span></button>
+                <div id="book-panel" class="hidden w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3">
                 <div id="book-days" style="scrollbar-width: thin; scrollbar-color: #475569 transparent" class="flex gap-2 overflow-x-auto pb-1"></div>
                 <div id="book-times" class="grid grid-cols-4 gap-2"></div>
                 <form id="book-form" class="hidden space-y-2">
                     <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
                     <input id="book-mail" type="email" required maxlength="120" autocomplete="email" placeholder="{e(t['book_mail'])}" aria-label="{e(t['book_mail'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
-                    <input id="book-note" maxlength="300" autocomplete="off" placeholder="{e(t['book_note'])}" aria-label="{e(t['book_note'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
                     <input id="book-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
                     <button id="book-send" type="submit" class="w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-60 text-white border border-amber-300/30">{e(t['book_send'])}</button>
                 </form>
                 <p id="book-msg" role="status" class="text-center text-sm text-slate-300">{e(t['book_load'])}</p>
+                </div>
             </section>
 
             <a
@@ -412,10 +420,13 @@ def build(lang, t):
         }} catch (_) {{ $('book-days').replaceChildren(); $('book-times').replaceChildren(); say(L.book_err, 'text-amber-300'); }}
       }};
       new IntersectionObserver((e, o) => {{ if (e[0].isIntersecting) {{ o.disconnect(); loadSlots(); }} }}, {{ rootMargin: '600px' }}).observe($('book'));
+      const toggleBook = () => {{ const shut = $('book-panel').classList.toggle('hidden'); $('book-open').setAttribute('aria-expanded', String(!shut)); }};
+      $('book-open').addEventListener('click', toggleBook);
+      if (location.hash === '#book') toggleBook();
       $('book-form').addEventListener('submit', async (event) => {{
         event.preventDefault(); $('book-send').disabled = true;
         try {{
-          const r = await fetch(API + '/request', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ slot: day + 'T' + slot, name: $('book-name').value, email: $('book-mail').value, note: $('book-note').value, website: $('book-website').value, lang: LANG }}) }});
+          const r = await fetch(API + '/request', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ slot: day + 'T' + slot, name: $('book-name').value, email: $('book-mail').value, website: $('book-website').value, lang: LANG }}) }});
           const j = await r.json();
           if (r.ok) {{
             if (typeof majaTrack === 'function') majaTrack('booking_request', {{ event_category: 'promo', event_label: LANG }});
