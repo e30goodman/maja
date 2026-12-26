@@ -7,8 +7,8 @@ import json, pathlib, html
 
 BASE = 'https://e30goodman.github.io/maja/'
 PHONE = '41782205262'
-# Google Calendar booking page (account e30goodman@gmail.com); hours are edited in Google Calendar, not here
-BOOK_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lpz8QKRjaYuWiPQj3WCtQuwmwjqxheIwJ9pfvhk6yIoOVeJduTbpIYRfjAGXkgCvzaCI3tnyX'
+# Booking API on Artem's server (/mnt/data/bass-booking): free slots come from his Google Calendar, he confirms in Telegram
+BOOK_URL = 'https://book.shareyourstuff.lol'
 OG_IMG = BASE + 'images/og-cours-basse-lausanne.png'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'public'
 CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Belmont-sur-Lausanne', 'Epalinges', 'Le Mont-sur-Lausanne', 'Prilly', 'Renens',
@@ -27,7 +27,7 @@ T = {
   video_title='Artem — professeur de basse à Lausanne, démonstration',
   categories='Styles et vidéos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
-  book='Réserver un cours', book_hint='Choisis un jour et une heure : cours de 60 min, 60 CHF. Tu reçois la confirmation par e-mail.', book_open='Ouvrir le calendrier dans un nouvel onglet',
+  book='Réserver un cours', book_hint='60 min · 60 CHF · à Pully, à domicile ou en ligne', book_name='Prénom', book_mail='E-mail', book_note='Message (facultatif)', book_send='Demander ce créneau', book_done='Demande envoyée ! Artem te confirme le cours par e-mail.', book_taken='Ce créneau vient d’être pris. Choisis-en un autre.', book_err='Le calendrier ne répond pas. Écris-moi sur WhatsApp, juste en dessous.', book_load='Chargement des horaires…',
   whatsapp='Écrire sur WhatsApp',
   wa_text="Bonjour Artem, vos cours m'intéressent. Pourrions-nous en discuter ?",
   email_toggle='Écrire par e-mail', email_from='Votre e-mail', email_subject='Sujet', email_body='Message',
@@ -72,7 +72,7 @@ T = {
   video_title='Artem — bass teacher in Lausanne, playing demo',
   categories='Styles and videos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
-  book='Book a lesson', book_hint='Pick a day and time: 60 min lesson, CHF 60. You get the confirmation by email.', book_open='Open the calendar in a new tab',
+  book='Book a lesson', book_hint='60 min · CHF 60 · in Pully, at your place or online', book_name='Name', book_mail='Email', book_note='Message (optional)', book_send='Request this time', book_done='Request sent! Artem will confirm your lesson by email.', book_taken='That time has just been taken. Please pick another one.', book_err='The calendar is not responding. Message me on WhatsApp, just below.', book_load='Loading times…',
   whatsapp='Message on WhatsApp',
   wa_text='Hi Artem, your lessons interest me. Could we discuss the details?',
   email_toggle='Write by email', email_from='Your email', email_subject='Subject', email_body='Message',
@@ -117,7 +117,7 @@ T = {
   video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
   categories='Стили и видео',
   cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
-  book='Записаться на урок', book_hint='Выбери день и время: урок 60 минут, 60 франков. Подтверждение придёт на почту.', book_open='Открыть календарь в новой вкладке',
+  book='Записаться на урок', book_hint='60 минут · 60 франков · в Пюйи, у тебя дома или онлайн', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
   whatsapp='Написать в WhatsApp',
   wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
   email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
@@ -176,7 +176,7 @@ def jsonld(lang, t):
             'itemListElement': [{'@type': 'Offer', 'price': '60', 'priceCurrency': 'CHF', 'description': '60 min', 'itemOffered': {'@type': 'Service', 'name': n, 'areaServed': 'Lausanne, Pully, Vaud'}} for n in t['service_names']]},
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+' + PHONE, 'availableLanguage': ['French', 'English', 'Russian'],
                           'url': 'https://wa.me/' + PHONE}},
-        {'@type': 'ReserveAction', 'name': t['book'], 'provider': {'@id': biz}, 'target': {'@type': 'EntryPoint', 'urlTemplate': BOOK_URL}},
+        {'@type': 'ReserveAction', 'name': t['book'], 'provider': {'@id': biz}, 'target': {'@type': 'EntryPoint', 'urlTemplate': url + '#book'}},
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'about': {'@id': biz}},
         {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,
          'mainEntity': [{'@type': 'Question', 'name': q.replace(' ', ' '), 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace(' ', ' ')}} for q, a in t['faq']]},
@@ -201,7 +201,7 @@ def build(lang, t):
                 <p class="mt-2 text-sm text-slate-300 leading-relaxed">{e(a)}</p>
             </details>''' for q, a in t['faq'])
     zone = '\n'.join(f'                <li class="px-2.5 py-1 rounded-lg text-xs bg-slate-800/80 border border-slate-700 text-slate-300">{e(c)}</li>' for c in CITIES)
-    js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label')}, ensure_ascii=False)
+    js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label', 'book_done', 'book_taken', 'book_err')}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -277,26 +277,22 @@ def build(lang, t):
         </section>
 
         <div class="w-full space-y-3">
-            <button
-                type="button"
-                id="book-toggle"
-                aria-expanded="false"
-                aria-controls="book-panel"
-                data-track="booking_open"
-                data-track-label="main_cta"
-                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-orange-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-amber-300/30"
-            >
-                <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                <span>{e(t['book'])}</span>
-                <i data-lucide="chevron-down" id="book-chevron" class="w-4 h-4 ml-1 transition-transform"></i>
-            </button>
-
-            <div id="book-panel" class="hidden w-full rounded-2xl border border-slate-700 bg-slate-900/70 p-3 space-y-3">
-                <p class="text-sm text-slate-300 text-center">{e(t['book_hint'])}</p>
-                <iframe id="book-frame" data-src="{e(BOOK_URL)}?gv=true" title="{e(t['book'])}" class="w-full h-[640px] rounded-xl bg-white" frameborder="0"></iframe>
-                <a href="{e(BOOK_URL)}" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-violet-300 underline">{e(t['book_open'])}</a>
-            </div>
-            <noscript><a href="{e(BOOK_URL)}" class="block text-center text-violet-300 underline">{e(t['book'])}</a></noscript>
+            <section id="book" class="w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3 scroll-mt-4">
+                <div class="text-center">
+                    <h2 class="text-lg font-bold text-slate-100">{e(t['book'])}</h2>
+                    <p class="text-sm text-slate-400">{e(t['book_hint'])}</p>
+                </div>
+                <div id="book-days" class="flex gap-2 overflow-x-auto pb-1"></div>
+                <div id="book-times" class="grid grid-cols-4 gap-2"></div>
+                <form id="book-form" class="hidden space-y-2">
+                    <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
+                    <input id="book-mail" type="email" required maxlength="120" autocomplete="email" placeholder="{e(t['book_mail'])}" aria-label="{e(t['book_mail'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
+                    <input id="book-note" maxlength="300" autocomplete="off" placeholder="{e(t['book_note'])}" aria-label="{e(t['book_note'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
+                    <input id="book-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+                    <button id="book-send" type="submit" class="w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-60 text-white border border-amber-300/30">{e(t['book_send'])}</button>
+                </form>
+                <p id="book-msg" role="status" class="text-center text-sm text-slate-300">{e(t['book_load'])}</p>
+            </section>
 
             <a
                 id="whatsapp-cta"
@@ -396,16 +392,37 @@ def build(lang, t):
       }};
       const applyEmailPresets = () => {{ emailSubjectInput.value = L.preset_subject; emailBodyInput.value = L.wa_text; }};
 
-      // booking calendar loads only when opened
-      const toggleBooking = () => {{
-        const panel = $('book-panel'), frame = $('book-frame');
-        const open = panel.classList.toggle('hidden') === false;
-        if (open && !frame.src) frame.src = frame.dataset.src;
-        $('book-chevron').classList.toggle('rotate-180', open);
-        $('book-toggle').setAttribute('aria-expanded', String(open));
+      // booking: day -> time -> name + e-mail; Artem confirms, then the student gets an e-mail
+      const API = '{BOOK_URL}', LANG = '{lang}', LOC = {{fr: 'fr-CH', en: 'en-GB', ru: 'ru-RU'}}[LANG];
+      let slots = {{}}, day = null, slot = null;
+      const say = (text, cls = 'text-slate-300') => {{ $('book-msg').textContent = text; $('book-msg').className = 'text-center text-sm ' + cls; }};
+      const chip = (on) => 'shrink-0 px-3 py-2.5 rounded-xl text-sm font-semibold border transition-colors ' + (on ? 'bg-amber-500 border-amber-300 text-slate-900' : 'bg-slate-800 border-slate-600 text-slate-200');
+      const button = (text, on, click) => {{ const b = document.createElement('button'); b.type = 'button'; b.className = chip(on); b.textContent = text; b.setAttribute('aria-pressed', on); b.onclick = click; return b; }};
+      const draw = () => {{
+        const x = $('book-days').scrollLeft;
+        $('book-days').replaceChildren(...Object.keys(slots).map((d) => button(new Date(d + 'T12:00').toLocaleDateString(LOC, {{ weekday: 'short', day: 'numeric', month: 'short' }}), d === day, () => {{ day = d; slot = null; draw(); }})));
+        $('book-days').scrollLeft = x;
+        $('book-times').replaceChildren(...(slots[day] || []).map((h) => button(h, h === slot, () => {{ slot = h; draw(); say(''); }})));
+        $('book-form').classList.toggle('hidden', !slot);
       }};
-      $('book-toggle').addEventListener('click', toggleBooking);
-      if (location.hash === '#book') {{ toggleBooking(); $('book-toggle').scrollIntoView(); }}
+      const loadSlots = async (note) => {{
+        try {{
+          const r = await fetch(API + '/slots'); if (!r.ok) throw 0;
+          slots = await r.json(); day = slots[day] ? day : Object.keys(slots)[0]; slot = null; draw(); say(note || '', 'text-amber-300');
+        }} catch (_) {{ $('book-days').replaceChildren(); $('book-times').replaceChildren(); say(L.book_err, 'text-amber-300'); }}
+      }};
+      new IntersectionObserver((e, o) => {{ if (e[0].isIntersecting) {{ o.disconnect(); loadSlots(); }} }}, {{ rootMargin: '600px' }}).observe($('book'));
+      $('book-form').addEventListener('submit', async (event) => {{
+        event.preventDefault(); $('book-send').disabled = true;
+        try {{
+          const r = await fetch(API + '/request', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ slot: day + 'T' + slot, name: $('book-name').value, email: $('book-mail').value, note: $('book-note').value, website: $('book-website').value, lang: LANG }}) }});
+          const j = await r.json();
+          if (r.ok) {{
+            if (typeof majaTrack === 'function') majaTrack('booking_request', {{ event_category: 'promo', event_label: LANG }});
+            ['book-days', 'book-times', 'book-form'].forEach((i) => $(i).classList.add('hidden')); say(L.book_done, 'text-emerald-300 font-semibold py-3');
+          }} else if (j.error === 'taken') await loadSlots(L.book_taken); else say(L.book_err, 'text-amber-300');
+        }} catch (_) {{ say(L.book_err, 'text-amber-300'); }} finally {{ $('book-send').disabled = false; }}
+      }});
 
       $('email-toggle').addEventListener('click', () => {{
         if (!emailPanel.classList.contains('hidden')) {{
