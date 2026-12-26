@@ -20,14 +20,14 @@ T = {
  'fr': dict(
   file='promo.html', locale='fr_CH',
   title='Cours de basse à Lausanne et Pully (Vaud) | Artem Molodtsov',
-  desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 60 CHF l'heure, à Pully, à domicile ou en ligne.",
+  desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 1er cours d'essai gratuit, puis 60 CHF l'heure, à Pully, à domicile ou en ligne.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Cours de basse à Lausanne et Pully',
   sub='Prof de basse (guitare basse, basse électrique) dans le canton de Vaud — débutants, adultes, avancés',
   video_title='Artem — professeur de basse à Lausanne, démonstration',
   categories='Styles et vidéos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
-  book='Réserver un cours', book_hint='60 min · 60 CHF · à Pully, à domicile ou en ligne', book_name='Prénom', book_mail='E-mail', book_note='Message (facultatif)', book_send='Demander ce créneau', book_done='Demande envoyée ! Artem te confirme le cours par e-mail.', book_taken='Ce créneau vient d’être pris. Choisis-en un autre.', book_err='Le calendrier ne répond pas. Écris-moi sur WhatsApp, juste en dessous.', book_load='Chargement des horaires…',
+  book='Mon cours gratuit', book_hint='Premier cours d’essai gratuit, ensuite 60 CHF.', book_name='Prénom', book_mail='E-mail', book_note='Message (facultatif)', book_send='Demander ce créneau', book_done='Demande envoyée ! Artem te confirme le cours par e-mail.', book_taken='Ce créneau vient d’être pris. Choisis-en un autre.', book_err='Le calendrier ne répond pas. Écris-moi sur WhatsApp, plus bas sur la page.', book_load='Chargement des horaires…',
   whatsapp='Écrire sur WhatsApp',
   wa_text="Bonjour Artem, vos cours m'intéressent. Pourrions-nous en discuter ?",
   email_toggle='Écrire par e-mail', email_from='Votre e-mail', email_subject='Sujet', email_body='Message',
@@ -38,7 +38,7 @@ T = {
   zone_title='Cours de basse autour de Lausanne', zone_intro='Élèves bienvenus de Lausanne et de toute la région\u00a0:',
   info_title='En bref',
   info=[('map-pin','Où','Chez moi à Pully, aux portes de Lausanne, ou cours de basse à domicile\u00a0: je me déplace chez toi. Cours de basse en ligne aussi. Élèves bienvenus de tout le canton de Vaud.'),
-        ('wallet','Tarif','60 CHF le cours d\'une heure.'),
+        ('wallet','Tarif','Premier cours d\'essai gratuit, ensuite 60 CHF le cours d\'une heure.'),
         ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
         ('languages','Langues','Cours en français, en anglais ou en russe.')],
@@ -52,7 +52,7 @@ T = {
   faq_title='Questions fréquentes',
   faq=[("Où ont lieu les cours de basse ?","Chez moi à Pully, juste à côté de Lausanne, ou chez toi : je me déplace dans la région lausannoise et le canton de Vaud. Écris-moi et on voit ensemble le lieu et l'horaire qui te conviennent."),
        ("Proposes-tu des cours de basse en ligne ?","Oui. Les cours de basse en ligne se font en visio, au même tarif\u00a0: pratique si tu habites loin de Lausanne."),
-       ("Quel est le prix d'un cours de basse ?","60 CHF le cours d'une heure."),
+       ("Quel est le prix d'un cours de basse ?","Le premier cours d'essai est gratuit. Ensuite, c'est 60 CHF le cours d'une heure."),
        ("Les cours de basse sont-ils aussi pour les adultes ?","Oui. On peut commencer la basse à tout âge, et on avance à ton rythme."),
        ("Cours de basse pour débutant : je n'ai jamais joué, c'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
        ("Quels styles peut-on travailler ?","Jazz, funk, fusion, metal, rock, improvisation et basse solo. On part toujours de la musique que tu aimes."),
@@ -65,14 +65,14 @@ T = {
  'en': dict(
   file='promo-en.html', locale='en_GB',
   title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | Artem Molodtsov',
-  desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. CHF 60 per hour, in Pully, at your home or online.",
+  desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. First trial lesson free, then CHF 60 per hour, in Pully, at your home or online.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Bass Lessons in Lausanne & Pully',
   sub='Bass guitar teacher in the canton of Vaud — beginners, adults, advanced',
   video_title='Artem — bass teacher in Lausanne, playing demo',
   categories='Styles and videos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
-  book='Book a lesson', book_hint='60 min · CHF 60 · in Pully, at your place or online', book_name='Name', book_mail='Email', book_note='Message (optional)', book_send='Request this time', book_done='Request sent! Artem will confirm your lesson by email.', book_taken='That time has just been taken. Please pick another one.', book_err='The calendar is not responding. Message me on WhatsApp, just below.', book_load='Loading times…',
+  book='My free lesson', book_hint='First trial lesson free, then CHF 60.', book_name='Name', book_mail='Email', book_note='Message (optional)', book_send='Request this time', book_done='Request sent! Artem will confirm your lesson by email.', book_taken='That time has just been taken. Please pick another one.', book_err='The calendar is not responding. Message me on WhatsApp, further down the page.', book_load='Loading times…',
   whatsapp='Message on WhatsApp',
   wa_text='Hi Artem, your lessons interest me. Could we discuss the details?',
   email_toggle='Write by email', email_from='Your email', email_subject='Subject', email_body='Message',
@@ -83,7 +83,7 @@ T = {
   zone_title='Bass lessons around Lausanne', zone_intro='Students welcome from Lausanne and the whole region:',
   info_title='At a glance',
   info=[('map-pin','Where','At my place in Pully, right next to Lausanne, or I come to you. Online bass lessons too. Students welcome from all over the canton of Vaud.'),
-        ('wallet','Price','CHF 60 for a one-hour lesson.'),
+        ('wallet','Price','First trial lesson free, then CHF 60 for a one-hour lesson.'),
         ('bar-chart-3','Levels','From your very first lesson to advanced.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, solo bass.'),
         ('languages','Languages','Lessons in English, French or Russian.')],
@@ -97,7 +97,7 @@ T = {
   faq_title='Frequently asked questions',
   faq=[("Where do the bass lessons take place?","At my place in Pully, right next to Lausanne, or at your home: I travel around the Lausanne area and the canton of Vaud, Switzerland. Message me and we'll find a place and time that suit you."),
        ("Do you offer online bass lessons?","Yes. Online bass lessons are done by video call, at the same price: handy if you live far from Lausanne."),
-       ("How much does a bass lesson cost?","CHF 60 for a one-hour lesson."),
+       ("How much does a bass lesson cost?","The first trial lesson is free. After that it is CHF 60 for a one-hour lesson."),
        ("Are the bass lessons also for adults?","Yes. You can start bass at any age, and we go at your pace."),
        ("Bass lessons for beginners: can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
        ("Which styles can we work on?","Jazz, funk, fusion, metal, rock, improvisation and solo bass. We always start from the music you love."),
@@ -110,14 +110,14 @@ T = {
  'ru': dict(
   file='promo-ru.html', locale='ru_RU',
   title='Уроки бас-гитары в Лозанне и Пюйи (Во) | Артём Молодцов',
-  desc="Преподаватель бас-гитары в Пюйи, рядом с Лозанной (кантон Во, Швейцария). Уроки для начинающих и продолжающих: джаз, фанк, метал, рок, импровизация. 60 франков в час, в Пюйи, с выездом к ученику или онлайн.",
+  desc="Преподаватель бас-гитары в Пюйи, рядом с Лозанной (кантон Во, Швейцария). Уроки для начинающих и продолжающих: джаз, фанк, метал, рок, импровизация. Первый пробный урок бесплатно, дальше 60 франков в час, в Пюйи, с выездом или онлайн.",
   eyebrow='BassMastery · Артём Молодцов',
   h1='Уроки бас-гитары в Лозанне и Пюйи',
   sub='Преподаватель бас-гитары в кантоне Во — начинающие, взрослые, продолжающие',
   video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
   categories='Стили и видео',
   cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
-  book='Записаться', book_hint='60 минут · 60 франков · в Пюйи, у тебя дома или онлайн', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
+  book='Бесплатный урок', book_hint='Первый пробный урок бесплатно, дальше 60 франков.', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
   whatsapp='Написать в WhatsApp',
   wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
   email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
@@ -128,7 +128,7 @@ T = {
   zone_title='Уроки бас-гитары вокруг Лозанны', zone_intro='Жду учеников из Лозанны и всего региона:',
   info_title='Коротко',
   info=[('map-pin','Где','У меня в Пюйи, рядом с Лозанной, или с выездом к ученику. Онлайн-уроки тоже. Жду учеников со всего кантона Во.'),
-        ('wallet','Цена','60 франков (CHF) за урок в один час.'),
+        ('wallet','Цена','Первый пробный урок бесплатно, дальше 60 франков (CHF) за урок в один час.'),
         ('bar-chart-3','Уровни','От самого первого урока до продвинутого уровня.'),
         ('music','Стили','Джаз, фанк, фьюжн, метал, рок, импровизация, соло-бас.'),
         ('languages','Языки','Уроки на русском, французском или английском.')],
@@ -142,7 +142,7 @@ T = {
   faq_title='Частые вопросы',
   faq=[("Где проходят уроки бас-гитары?","У меня в Пюйи, рядом с Лозанной, или у тебя дома: выезжаю по Лозанне и кантону Во. Напиши мне, и мы подберём место и время."),
        ("Есть ли онлайн-уроки бас-гитары?","Да. Онлайн-уроки проходят по видеосвязи, цена та же: удобно, если ты живёшь далеко от Лозанны."),
-       ("Сколько стоит урок бас-гитары?","60 франков (CHF) за урок в один час."),
+       ("Сколько стоит урок бас-гитары?","Первый пробный урок бесплатный. Дальше 60 франков (CHF) за урок в один час."),
        ("Уроки подходят взрослым?","Да. Начать играть на басу можно в любом возрасте, идём в твоём темпе."),
        ("Я никогда не играл на басу. Можно с нуля?","Да. Начинаем с основ — посадка, ритм, первые партии — и с самого начала играем настоящие песни."),
        ("Какие стили можно изучать?","Джаз, фанк, фьюжн, метал, рок, импровизацию и соло-бас. Всегда отталкиваемся от музыки, которую ты любишь."),
@@ -237,16 +237,14 @@ def build(lang, t):
     <style>
       body {{ font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }}
       .lang-btn-active {{ background: rgba(124, 58, 237, 0.35); border-color: rgba(167, 139, 250, 0.55); color: #e9d5ff; }}
-      /* booking button: gold, running lights, a shine passing over it */
-      .jackpot {{ position: relative; width: 100%; padding: 9px; border-radius: 20px; background: linear-gradient(180deg, #b91c1c, #6b0f0f); box-shadow: 0 0 34px rgba(251, 191, 36, .45), 0 12px 28px rgba(0, 0, 0, .5); animation: jackpot-glow 1.6s ease-in-out infinite alternate; transition: transform .12s; }}
-      .jackpot:active {{ transform: scale(.97); }}
-      .jackpot::before {{ content: ''; position: absolute; inset: 0; border-radius: 20px; padding: 9px; background: radial-gradient(circle, #fff7cc 0 2px, #fbbf24 2.4px, transparent 3.4px) 0 0 / 15px 9px; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: jackpot-lights .7s steps(2) infinite; }}
-      .jackpot span {{ position: relative; display: block; overflow: hidden; padding: 22px 12px; border-radius: 13px; font-size: 1.45rem; line-height: 1.15; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #4a1206; text-shadow: 0 1px 0 rgba(255, 255, 255, .55); background: linear-gradient(180deg, #fff3b0 0%, #fcd34d 38%, #f59e0b 62%, #fbbf24 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .8), inset 0 -4px 0 rgba(146, 64, 14, .45); }}
-      .jackpot span::after {{ content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 32%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent); animation: jackpot-shine 2.6s ease-in-out infinite; }}
-      @keyframes jackpot-glow {{ to {{ box-shadow: 0 0 58px rgba(251, 191, 36, .8), 0 12px 28px rgba(0, 0, 0, .5); }} }}
-      @keyframes jackpot-lights {{ to {{ background-position: 15px 0; }} }}
-      @keyframes jackpot-shine {{ 55%, 100% {{ left: 125%; }} }}
-      @media (prefers-reduced-motion: reduce) {{ .jackpot, .jackpot::before, .jackpot span::after {{ animation: none; }} }}
+      /* booking button: the only warm, bright shape on the page; one slow shine, no blinking (blinking reads as an ad) */
+      .cta {{ position: relative; overflow: hidden; width: 100%; padding: 24px 16px; border-radius: 9999px; font-size: 1.5rem; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #2a0a00; background: linear-gradient(180deg, #ffb35c, #ff7a2f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 0 #b8430f, 0 18px 40px rgba(255, 122, 47, .45); transition: transform .1s, box-shadow .1s; }}
+      .cta:hover {{ background: linear-gradient(180deg, #ffc27a, #ff8a45); }}
+      .cta:active {{ transform: translateY(5px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 0 #b8430f, 0 8px 20px rgba(255, 122, 47, .4); }}
+      .cta:focus-visible {{ outline: 3px solid #fff; outline-offset: 4px; }}
+      .cta::after {{ content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 28%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent); animation: cta-shine 5s ease-in-out 1s infinite; }}
+      @keyframes cta-shine {{ 0% {{ left: -40%; }} 22%, 100% {{ left: 125%; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .cta::after {{ animation: none; }} }}
       summary::-webkit-details-marker {{ display: none; }}
     </style>
 </head>
@@ -266,6 +264,22 @@ def build(lang, t):
             <h1 class="text-2xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-violet-200 to-blue-200">{e(t['h1'])}</h1>
             <p class="text-sm text-slate-400">{e(t['sub'])}</p>
         </header>
+
+            <section id="book" class="w-full space-y-3 scroll-mt-4">
+                <button type="button" id="book-open" aria-expanded="false" aria-controls="book-panel" data-track="booking_open" data-track-label="main_cta" class="cta">{e(t['book'])}</button>
+                <div id="book-panel" class="hidden w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3">
+                    <p class="text-center text-sm font-semibold text-amber-200">{e(t['book_hint'])}</p>
+                <div id="book-days" style="scrollbar-width: thin; scrollbar-color: #475569 transparent" class="flex gap-2 overflow-x-auto pb-1"></div>
+                <div id="book-times" class="grid grid-cols-4 gap-2"></div>
+                <form id="book-form" class="hidden space-y-2">
+                    <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
+                    <input id="book-mail" type="email" required maxlength="120" autocomplete="email" placeholder="{e(t['book_mail'])}" aria-label="{e(t['book_mail'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
+                    <input id="book-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+                    <button id="book-send" type="submit" class="w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-60 text-white border border-amber-300/30">{e(t['book_send'])}</button>
+                </form>
+                <p id="book-msg" role="status" class="text-center text-sm text-slate-300">{e(t['book_load'])}</p>
+                </div>
+            </section>
 
         <div class="w-full rounded-2xl overflow-hidden border border-slate-700 shadow-2xl shadow-violet-900/20 bg-black aspect-[9/16]">
             <iframe
@@ -287,21 +301,6 @@ def build(lang, t):
         </section>
 
         <div class="w-full space-y-3">
-            <section id="book" class="w-full space-y-3 scroll-mt-4">
-                <button type="button" id="book-open" aria-expanded="false" aria-controls="book-panel" data-track="booking_open" data-track-label="main_cta" class="jackpot"><span>{e(t['book'])}</span></button>
-                <div id="book-panel" class="hidden w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3">
-                <div id="book-days" style="scrollbar-width: thin; scrollbar-color: #475569 transparent" class="flex gap-2 overflow-x-auto pb-1"></div>
-                <div id="book-times" class="grid grid-cols-4 gap-2"></div>
-                <form id="book-form" class="hidden space-y-2">
-                    <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
-                    <input id="book-mail" type="email" required maxlength="120" autocomplete="email" placeholder="{e(t['book_mail'])}" aria-label="{e(t['book_mail'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
-                    <input id="book-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-                    <button id="book-send" type="submit" class="w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-60 text-white border border-amber-300/30">{e(t['book_send'])}</button>
-                </form>
-                <p id="book-msg" role="status" class="text-center text-sm text-slate-300">{e(t['book_load'])}</p>
-                </div>
-            </section>
-
             <a
                 id="whatsapp-cta"
                 data-track="whatsapp_click"
@@ -309,7 +308,7 @@ def build(lang, t):
                 href="{e(wa)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-emerald-400/30"
+                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-slate-900/60 hover:bg-slate-800 text-emerald-300 transition-colors border border-emerald-500/50"
             >
                 <i data-lucide="message-circle" class="w-5 h-5"></i>
                 <span>{e(t['whatsapp'])}</span>
@@ -320,7 +319,7 @@ def build(lang, t):
                 id="email-toggle"
                 data-track="email_open"
                 data-track-label="main_cta"
-                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white shadow-lg shadow-violet-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-violet-400/30"
+                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-slate-900/60 hover:bg-slate-800 text-violet-300 transition-colors border border-violet-500/50"
             >
                 <i data-lucide="mail" class="w-5 h-5"></i>
                 <span>{e(t['email_toggle'])}</span>
