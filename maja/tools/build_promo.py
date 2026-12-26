@@ -27,7 +27,7 @@ T = {
   video_title='Artem — professeur de basse à Lausanne, démonstration',
   categories='Styles et vidéos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
-  book='Mon cours gratuit', book_hint='Premier cours d’essai gratuit, ensuite 60 CHF.', book_name='Prénom', book_mail='E-mail', book_note='Message (facultatif)', book_send='Demander ce créneau', book_done='Demande envoyée ! Artem te confirme le cours par e-mail.', book_taken='Ce créneau vient d’être pris. Choisis-en un autre.', book_err='Le calendrier ne répond pas. Écris-moi sur WhatsApp, plus bas sur la page.', book_load='Chargement des horaires…',
+  book='Mon cours gratuit', book_hint='1er cours gratuit, puis 60 CHF/heure', book_name='Prénom', book_mail='E-mail', book_note='Message (facultatif)', book_send='Demander ce créneau', book_done='Demande envoyée ! Artem te confirme le cours par e-mail.', book_taken='Ce créneau vient d’être pris. Choisis-en un autre.', book_err='Le calendrier ne répond pas. Écris-moi sur WhatsApp, plus bas sur la page.', book_load='Chargement des horaires…', book_prev='Mois précédent', book_next='Mois suivant',
   whatsapp='Écrire sur WhatsApp',
   wa_text="Bonjour Artem, vos cours m'intéressent. Pourrions-nous en discuter ?",
   email_toggle='Écrire par e-mail', email_from='Votre e-mail', email_subject='Sujet', email_body='Message',
@@ -72,7 +72,7 @@ T = {
   video_title='Artem — bass teacher in Lausanne, playing demo',
   categories='Styles and videos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
-  book='My free lesson', book_hint='First trial lesson free, then CHF 60.', book_name='Name', book_mail='Email', book_note='Message (optional)', book_send='Request this time', book_done='Request sent! Artem will confirm your lesson by email.', book_taken='That time has just been taken. Please pick another one.', book_err='The calendar is not responding. Message me on WhatsApp, further down the page.', book_load='Loading times…',
+  book='My free lesson', book_hint='First lesson free, then CHF 60/hour', book_name='Name', book_mail='Email', book_note='Message (optional)', book_send='Request this time', book_done='Request sent! Artem will confirm your lesson by email.', book_taken='That time has just been taken. Please pick another one.', book_err='The calendar is not responding. Message me on WhatsApp, further down the page.', book_load='Loading times…', book_prev='Previous month', book_next='Next month',
   whatsapp='Message on WhatsApp',
   wa_text='Hi Artem, your lessons interest me. Could we discuss the details?',
   email_toggle='Write by email', email_from='Your email', email_subject='Subject', email_body='Message',
@@ -117,7 +117,7 @@ T = {
   video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
   categories='Стили и видео',
   cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
-  book='Бесплатный урок', book_hint='Первый пробный урок бесплатно, дальше 60 франков.', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…',
+  book='Бесплатный урок', book_hint='1-й урок бесплатно, дальше 60 франков/час', book_name='Имя', book_mail='E-mail', book_note='Сообщение (не обязательно)', book_send='Записаться на это время', book_done='Заявка отправлена! Артём подтвердит урок письмом.', book_taken='Это время только что заняли. Выбери другое.', book_err='Календарь не отвечает. Напиши мне в WhatsApp, кнопка ниже.', book_load='Загружаю расписание…', book_prev='Предыдущий месяц', book_next='Следующий месяц',
   whatsapp='Написать в WhatsApp',
   wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
   email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
@@ -201,7 +201,7 @@ def build(lang, t):
                 <p class="mt-2 text-sm text-slate-300 leading-relaxed">{e(a)}</p>
             </details>''' for q, a in t['faq'])
     zone = '\n'.join(f'                <li class="px-2.5 py-1 rounded-lg text-xs bg-slate-800/80 border border-slate-700 text-slate-300">{e(c)}</li>' for c in CITIES)
-    js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label', 'book_done', 'book_taken', 'book_err')}, ensure_ascii=False)
+    js = json.dumps({k: t[k] for k in ('email_send', 'email_sending', 'email_success', 'email_error', 'preset_subject', 'wa_text', 'reply_label', 'book_done', 'book_taken', 'book_err', 'book_prev', 'book_next')}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -245,6 +245,22 @@ def build(lang, t):
       .cta::after {{ content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 28%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent); animation: cta-shine 5s ease-in-out 1s infinite; }}
       @keyframes cta-shine {{ 0% {{ left: -40%; }} 22%, 100% {{ left: 125%; }} }}
       @media (prefers-reduced-motion: reduce) {{ .cta::after {{ animation: none; }} }}
+      .cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; color: #f1f5f9; }}
+      .cal-head strong::first-letter {{ text-transform: uppercase; }}
+      .cal-head strong {{ display: inline-block; }}
+      .cal-nav {{ width: 44px; height: 44px; border-radius: 50%; font-size: 1.7rem; line-height: 1; color: #ffb35c; }}
+      .cal-nav:disabled {{ opacity: .2; }}
+      .cal-grid {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; justify-items: center; }}
+      .cal-wd {{ font-size: .75rem; color: #94a3b8; text-transform: uppercase; }}
+      .cal-day {{ width: 100%; max-width: 46px; aspect-ratio: 1; border-radius: 50%; font-weight: 700; color: #fff; background: rgba(255, 122, 47, .24); transition: background .12s; }}
+      .cal-day:hover, .cal-day.on {{ background: #ff8a45; color: #2a0a00; }}
+      .cal-day:disabled {{ background: none; color: #475569; font-weight: 400; }}
+      .clock-day {{ display: block; margin: 0 auto 10px; padding: 9px 18px 9px 14px; border-radius: 9999px; font-weight: 700; color: #ffb35c; background: rgba(255, 122, 47, .16); white-space: pre; }}
+      .clock {{ position: relative; width: min(100%, 290px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #1e293b; box-shadow: inset 0 0 0 1px #334155; }}
+      .clock-h {{ position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; font-size: .95rem; font-weight: 700; color: #fff; background: rgba(255, 122, 47, .24); }}
+      .clock-h:hover, .clock-h.on {{ background: #ff8a45; color: #2a0a00; }}
+      .clock-hand {{ position: absolute; left: calc(50% - 1.5px); bottom: 50%; width: 3px; height: 32%; border-radius: 3px; background: #ff8a45; transform-origin: 50% 100%; }}
+      .clock-mid {{ position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; color: #fff; text-shadow: 0 0 10px #1e293b, 0 0 10px #1e293b, 0 0 10px #1e293b; pointer-events: none; }}
       summary::-webkit-details-marker {{ display: none; }}
     </style>
 </head>
@@ -269,8 +285,8 @@ def build(lang, t):
                 <button type="button" id="book-open" aria-expanded="false" aria-controls="book-panel" data-track="booking_open" data-track-label="main_cta" class="cta">{e(t['book'])}</button>
                 <div id="book-panel" class="hidden w-full rounded-2xl border border-amber-400/40 bg-slate-900/70 p-4 space-y-3">
                     <p class="text-center text-sm font-semibold text-amber-200">{e(t['book_hint'])}</p>
-                <div id="book-days" style="scrollbar-width: thin; scrollbar-color: #475569 transparent" class="flex gap-2 overflow-x-auto pb-1"></div>
-                <div id="book-times" class="grid grid-cols-4 gap-2"></div>
+                <div id="book-days"></div>
+                <div id="book-times" class="hidden"></div>
                 <form id="book-form" class="hidden space-y-2">
                     <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
                     <input id="book-mail" type="email" required maxlength="120" autocomplete="email" placeholder="{e(t['book_mail'])}" aria-label="{e(t['book_mail'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
@@ -403,19 +419,47 @@ def build(lang, t):
       const API = '{BOOK_URL}', LANG = '{lang}', LOC = {{fr: 'fr-CH', en: 'en-GB', ru: 'ru-RU'}}[LANG];
       let slots = {{}}, day = null, slot = null;
       const say = (text, cls = 'text-slate-300') => {{ $('book-msg').textContent = text; $('book-msg').className = 'text-center text-sm ' + cls; }};
-      const chip = (on) => 'shrink-0 px-3 py-2.5 rounded-xl text-sm font-semibold border transition-colors ' + (on ? 'bg-amber-500 border-amber-300 text-slate-900' : 'bg-slate-800 border-slate-600 text-slate-200');
-      const button = (text, on, click) => {{ const b = document.createElement('button'); b.type = 'button'; b.className = chip(on); b.textContent = text; b.setAttribute('aria-pressed', on); b.onclick = click; return b; }};
+      const make = (tag, cls, text) => {{ const n = document.createElement(tag); if (tag === 'button') n.type = 'button'; n.className = cls; n.textContent = text; return n; }};
+      const iso = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const pretty = (d, o) => new Date(d + 'T12:00').toLocaleDateString(LOC, o);
+      let month = null;                                   // 'YYYY-MM' on screen
+      const drawMonth = () => {{
+        const months = [...new Set(Object.keys(slots).map((d) => d.slice(0, 7)))], i = months.indexOf(month), [y, m] = month.split('-').map(Number);
+        const head = make('div', 'cal-head', ''), prev = make('button', 'cal-nav', '\u2039'), next = make('button', 'cal-nav', '\u203a');
+        prev.setAttribute('aria-label', L.book_prev); next.setAttribute('aria-label', L.book_next); prev.disabled = i <= 0; next.disabled = i >= months.length - 1;
+        prev.onclick = () => {{ month = months[i - 1]; draw(); }}; next.onclick = () => {{ month = months[i + 1]; draw(); }};
+        head.append(prev, make('strong', '', pretty(month + '-01', {{ month: 'long', year: 'numeric' }})), next);
+        const grid = make('div', 'cal-grid', '');
+        for (let w = 0; w < 7; w++) grid.append(make('span', 'cal-wd', new Date(2024, 0, 1 + w).toLocaleDateString(LOC, {{ weekday: LANG === 'ru' ? 'short' : 'narrow' }})));
+        for (let e = (new Date(y, m - 1, 1).getDay() + 6) % 7; e > 0; e--) grid.append(make('span', '', ''));
+        for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) {{
+          const key = iso(y, m - 1, d), b = make('button', 'cal-day' + (key === day ? ' on' : ''), d);
+          b.disabled = !slots[key]; b.setAttribute('aria-label', pretty(key, {{ weekday: 'long', day: 'numeric', month: 'long' }}));
+          b.onclick = () => {{ day = key; slot = null; draw(); }}; grid.append(b);
+        }}
+        $('book-days').replaceChildren(head, grid);
+      }};
+      const drawClock = () => {{                          // free times sit where the hour hand would point
+        const back = make('button', 'clock-day', '\u2039  ' + pretty(day, {{ weekday: 'long', day: 'numeric', month: 'long' }}));
+        back.onclick = () => {{ day = null; slot = null; draw(); }};
+        const face = make('div', 'clock', ''), angle = (h) => {{ const [x, y] = h.split(':').map(Number); return (x % 12 + y / 60) * 30; }};
+        if (slot) {{ const hand = make('i', 'clock-hand', ''); hand.style.transform = `rotate(${{angle(slot)}}deg)`; face.append(hand); }}
+        face.append(make('b', 'clock-mid', slot || ''));
+        (slots[day] || []).forEach((h) => {{
+          const b = make('button', 'clock-h' + (h === slot ? ' on' : ''), h), t = angle(h) * Math.PI / 180;
+          b.style.left = 50 + 38 * Math.sin(t) + '%'; b.style.top = 50 - 38 * Math.cos(t) + '%'; b.setAttribute('aria-pressed', h === slot);
+          b.onclick = () => {{ slot = h; draw(); say(''); }}; face.append(b);
+        }});
+        $('book-times').replaceChildren(back, face);
+      }};
       const draw = () => {{
-        const x = $('book-days').scrollLeft;
-        $('book-days').replaceChildren(...Object.keys(slots).map((d) => button(new Date(d + 'T12:00').toLocaleDateString(LOC, {{ weekday: 'short', day: 'numeric', month: 'short' }}), d === day, () => {{ day = d; slot = null; draw(); }})));
-        $('book-days').scrollLeft = x;
-        $('book-times').replaceChildren(...(slots[day] || []).map((h) => button(h, h === slot, () => {{ slot = h; draw(); say(''); }})));
-        $('book-form').classList.toggle('hidden', !slot);
+        $('book-days').classList.toggle('hidden', !!day); $('book-times').classList.toggle('hidden', !day); $('book-form').classList.toggle('hidden', !slot);
+        if (day) drawClock(); else drawMonth();
       }};
       const loadSlots = async (note) => {{
         try {{
           const r = await fetch(API + '/slots'); if (!r.ok) throw 0;
-          slots = await r.json(); day = slots[day] ? day : Object.keys(slots)[0]; slot = null; draw(); say(note || '', 'text-amber-300');
+          slots = await r.json(); day = slots[day] ? day : null; slot = null; month = (day || Object.keys(slots)[0]).slice(0, 7); draw(); say(note || '', 'text-amber-300');
         }} catch (_) {{ $('book-days').replaceChildren(); $('book-times').replaceChildren(); say(L.book_err, 'text-amber-300'); }}
       }};
       new IntersectionObserver((e, o) => {{ if (e[0].isIntersecting) {{ o.disconnect(); loadSlots(); }} }}, {{ rootMargin: '600px' }}).observe($('book'));
