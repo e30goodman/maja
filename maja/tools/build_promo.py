@@ -7,6 +7,8 @@ import json, pathlib, html
 
 BASE = 'https://e30goodman.github.io/maja/'
 PHONE = '41782205262'
+# Google Calendar booking page (account e30goodman@gmail.com); hours are edited in Google Calendar, not here
+BOOK_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lpz8QKRjaYuWiPQj3WCtQuwmwjqxheIwJ9pfvhk6yIoOVeJduTbpIYRfjAGXkgCvzaCI3tnyX'
 OG_IMG = BASE + 'images/og-cours-basse-lausanne.png'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'public'
 CITIES = ['Lausanne', 'Pully', 'Lutry', 'Paudex', 'Belmont-sur-Lausanne', 'Epalinges', 'Le Mont-sur-Lausanne', 'Prilly', 'Renens',
@@ -18,13 +20,14 @@ T = {
  'fr': dict(
   file='promo.html', locale='fr_CH',
   title='Cours de basse à Lausanne et Pully (Vaud) | Artem Molodtsov',
-  desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 50 CHF l'heure, à Pully, à domicile ou en ligne.",
+  desc="Professeur de guitare basse basé à Pully, près de Lausanne (Vaud). Cours pour débutants et avancés : jazz, funk, metal, rock, improvisation. Plus de 20 ans de scène. 60 CHF l'heure, à Pully, à domicile ou en ligne.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Cours de basse à Lausanne et Pully',
   sub='Prof de basse (guitare basse, basse électrique) dans le canton de Vaud — débutants, adultes, avancés',
   video_title='Artem — professeur de basse à Lausanne, démonstration',
   categories='Styles et vidéos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercices'),('jam','Jam / Improvisation'),('bass-seul','Basse solo')],
+  book='Réserver un cours', book_hint='Choisis un jour et une heure : cours de 60 min, 60 CHF. Tu reçois la confirmation par e-mail.', book_open='Ouvrir le calendrier dans un nouvel onglet',
   whatsapp='Écrire sur WhatsApp',
   wa_text="Bonjour Artem, vos cours m'intéressent. Pourrions-nous en discuter ?",
   email_toggle='Écrire par e-mail', email_from='Votre e-mail', email_subject='Sujet', email_body='Message',
@@ -35,7 +38,7 @@ T = {
   zone_title='Cours de basse autour de Lausanne', zone_intro='Élèves bienvenus de Lausanne et de toute la région\u00a0:',
   info_title='En bref',
   info=[('map-pin','Où','Chez moi à Pully, aux portes de Lausanne, ou cours de basse à domicile\u00a0: je me déplace chez toi. Cours de basse en ligne aussi. Élèves bienvenus de tout le canton de Vaud.'),
-        ('wallet','Tarif','50 CHF le cours d\'une heure.'),
+        ('wallet','Tarif','60 CHF le cours d\'une heure.'),
         ('bar-chart-3','Niveaux','Du tout premier cours jusqu\'au niveau avancé.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, basse solo.'),
         ('languages','Langues','Cours en français, en anglais ou en russe.')],
@@ -49,26 +52,27 @@ T = {
   faq_title='Questions fréquentes',
   faq=[("Où ont lieu les cours de basse ?","Chez moi à Pully, juste à côté de Lausanne, ou chez toi : je me déplace dans la région lausannoise et le canton de Vaud. Écris-moi et on voit ensemble le lieu et l'horaire qui te conviennent."),
        ("Proposes-tu des cours de basse en ligne ?","Oui. Les cours de basse en ligne se font en visio, au même tarif\u00a0: pratique si tu habites loin de Lausanne."),
-       ("Quel est le prix d'un cours de basse ?","50 CHF le cours d'une heure."),
+       ("Quel est le prix d'un cours de basse ?","60 CHF le cours d'une heure."),
        ("Les cours de basse sont-ils aussi pour les adultes ?","Oui. On peut commencer la basse à tout âge, et on avance à ton rythme."),
        ("Cours de basse pour débutant : je n'ai jamais joué, c'est possible ?","Oui. On commence par les bases — tenue de l'instrument, rythme, premières lignes — et tu joues de vrais morceaux dès le début."),
        ("Quels styles peut-on travailler ?","Jazz, funk, fusion, metal, rock, improvisation et basse solo. On part toujours de la musique que tu aimes."),
        ("Est-ce que tu enseignes d'autres instruments ?","Ma spécialité est la basse. J'enseigne aussi les bases de la guitare et du finger drumming (pad de batterie) pour les débutants."),
        ("En quelle langue se passent les cours ?","En français, en anglais ou en russe, comme tu préfères."),
-       ("Comment commencer ?","Envoie-moi un message sur WhatsApp ou par e-mail. On discute de tes objectifs et on fixe un premier cours.")],
+       ("Comment commencer ?","Réserve directement une date dans le calendrier de cette page, ou envoie-moi un message sur WhatsApp ou par e-mail pour discuter de tes objectifs.")],
   service_names=['Cours de basse', 'Cours de basse en ligne', 'Cours de guitare pour débutants', 'Cours de finger drumming (pad)'],
   job='Professeur de basse',
  ),
  'en': dict(
   file='promo-en.html', locale='en_GB',
   title='Bass Guitar Lessons in Lausanne & Pully (Vaud) | Artem Molodtsov',
-  desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. CHF 50 per hour, in Pully, at your home or online.",
+  desc="Bass guitar teacher based in Pully, next to Lausanne, Switzerland. Lessons for beginners and advanced players: jazz, funk, metal, rock, improvisation. 20+ years on stage. CHF 60 per hour, in Pully, at your home or online.",
   eyebrow='BassMastery · Artem Molodtsov',
   h1='Bass Lessons in Lausanne & Pully',
   sub='Bass guitar teacher in the canton of Vaud — beginners, adults, advanced',
   video_title='Artem — bass teacher in Lausanne, playing demo',
   categories='Styles and videos',
   cats=[('jazz-funk','Jazz / Funk'),('fusion','Fusion'),('metal','Metal'),('rock','Rock'),('exercices','Exercises'),('jam','Jam / Improvisation'),('bass-seul','Solo Bass')],
+  book='Book a lesson', book_hint='Pick a day and time: 60 min lesson, CHF 60. You get the confirmation by email.', book_open='Open the calendar in a new tab',
   whatsapp='Message on WhatsApp',
   wa_text='Hi Artem, your lessons interest me. Could we discuss the details?',
   email_toggle='Write by email', email_from='Your email', email_subject='Subject', email_body='Message',
@@ -79,7 +83,7 @@ T = {
   zone_title='Bass lessons around Lausanne', zone_intro='Students welcome from Lausanne and the whole region:',
   info_title='At a glance',
   info=[('map-pin','Where','At my place in Pully, right next to Lausanne, or I come to you. Online bass lessons too. Students welcome from all over the canton of Vaud.'),
-        ('wallet','Price','CHF 50 for a one-hour lesson.'),
+        ('wallet','Price','CHF 60 for a one-hour lesson.'),
         ('bar-chart-3','Levels','From your very first lesson to advanced.'),
         ('music','Styles','Jazz, funk, fusion, metal, rock, improvisation, solo bass.'),
         ('languages','Languages','Lessons in English, French or Russian.')],
@@ -93,26 +97,27 @@ T = {
   faq_title='Frequently asked questions',
   faq=[("Where do the bass lessons take place?","At my place in Pully, right next to Lausanne, or at your home: I travel around the Lausanne area and the canton of Vaud, Switzerland. Message me and we'll find a place and time that suit you."),
        ("Do you offer online bass lessons?","Yes. Online bass lessons are done by video call, at the same price: handy if you live far from Lausanne."),
-       ("How much does a bass lesson cost?","CHF 50 for a one-hour lesson."),
+       ("How much does a bass lesson cost?","CHF 60 for a one-hour lesson."),
        ("Are the bass lessons also for adults?","Yes. You can start bass at any age, and we go at your pace."),
        ("Bass lessons for beginners: can I start from zero?","Yes. We start with the basics — holding the instrument, rhythm, first bass lines — and you play real songs from the beginning."),
        ("Which styles can we work on?","Jazz, funk, fusion, metal, rock, improvisation and solo bass. We always start from the music you love."),
        ("Do you teach other instruments?","Bass is my speciality. I also teach guitar and finger drumming (drum pad) basics for beginners."),
        ("Which language are the lessons in?","English, French or Russian, whichever you prefer."),
-       ("How do I get started?","Send me a message on WhatsApp or by email. We'll talk about your goals and book a first lesson.")],
+       ("How do I get started?","Book a date directly in the calendar on this page, or message me on WhatsApp or by email to talk about your goals.")],
   service_names=['Bass guitar lessons', 'Online bass lessons', 'Guitar lessons for beginners', 'Finger drumming (drum pad) lessons'],
   job='Bass guitar teacher',
  ),
  'ru': dict(
   file='promo-ru.html', locale='ru_RU',
   title='Уроки бас-гитары в Лозанне и Пюйи (Во) | Артём Молодцов',
-  desc="Преподаватель бас-гитары в Пюйи, рядом с Лозанной (кантон Во, Швейцария). Уроки для начинающих и продолжающих: джаз, фанк, метал, рок, импровизация. 50 франков в час, в Пюйи, с выездом к ученику или онлайн.",
+  desc="Преподаватель бас-гитары в Пюйи, рядом с Лозанной (кантон Во, Швейцария). Уроки для начинающих и продолжающих: джаз, фанк, метал, рок, импровизация. 60 франков в час, в Пюйи, с выездом к ученику или онлайн.",
   eyebrow='BassMastery · Артём Молодцов',
   h1='Уроки бас-гитары в Лозанне и Пюйи',
   sub='Преподаватель бас-гитары в кантоне Во — начинающие, взрослые, продолжающие',
   video_title='Артём — преподаватель бас-гитары в Лозанне, демо',
   categories='Стили и видео',
   cats=[('jazz-funk','Джаз / Фанк'),('fusion','Фьюжн'),('metal','Метал'),('rock','Рок'),('exercices','Упражнения'),('jam','Джем / Импровизация'),('bass-seul','Соло-бас')],
+  book='Записаться на урок', book_hint='Выбери день и время: урок 60 минут, 60 франков. Подтверждение придёт на почту.', book_open='Открыть календарь в новой вкладке',
   whatsapp='Написать в WhatsApp',
   wa_text='Здравствуйте, Артём! Меня интересуют ваши уроки. Можем обсудить?',
   email_toggle='Написать на почту', email_from='Ваш e-mail', email_subject='Тема', email_body='Сообщение',
@@ -123,7 +128,7 @@ T = {
   zone_title='Уроки бас-гитары вокруг Лозанны', zone_intro='Жду учеников из Лозанны и всего региона:',
   info_title='Коротко',
   info=[('map-pin','Где','У меня в Пюйи, рядом с Лозанной, или с выездом к ученику. Онлайн-уроки тоже. Жду учеников со всего кантона Во.'),
-        ('wallet','Цена','50 франков (CHF) за урок в один час.'),
+        ('wallet','Цена','60 франков (CHF) за урок в один час.'),
         ('bar-chart-3','Уровни','От самого первого урока до продвинутого уровня.'),
         ('music','Стили','Джаз, фанк, фьюжн, метал, рок, импровизация, соло-бас.'),
         ('languages','Языки','Уроки на русском, французском или английском.')],
@@ -137,13 +142,13 @@ T = {
   faq_title='Частые вопросы',
   faq=[("Где проходят уроки бас-гитары?","У меня в Пюйи, рядом с Лозанной, или у тебя дома: выезжаю по Лозанне и кантону Во. Напиши мне, и мы подберём место и время."),
        ("Есть ли онлайн-уроки бас-гитары?","Да. Онлайн-уроки проходят по видеосвязи, цена та же: удобно, если ты живёшь далеко от Лозанны."),
-       ("Сколько стоит урок бас-гитары?","50 франков (CHF) за урок в один час."),
+       ("Сколько стоит урок бас-гитары?","60 франков (CHF) за урок в один час."),
        ("Уроки подходят взрослым?","Да. Начать играть на басу можно в любом возрасте, идём в твоём темпе."),
        ("Я никогда не играл на басу. Можно с нуля?","Да. Начинаем с основ — посадка, ритм, первые партии — и с самого начала играем настоящие песни."),
        ("Какие стили можно изучать?","Джаз, фанк, фьюжн, метал, рок, импровизацию и соло-бас. Всегда отталкиваемся от музыки, которую ты любишь."),
        ("Ты преподаёшь другие инструменты?","Моя специализация — бас. Ещё даю базу гитары и фингер-драмминга (драм-пэд) для начинающих."),
        ("На каком языке проходят уроки?","На русском, французском или английском — как тебе удобнее."),
-       ("Как начать?","Напиши мне в WhatsApp или на почту. Обсудим цели и назначим первый урок.")],
+       ("Как начать?","Выбери дату прямо в календаре на этой странице или напиши мне в WhatsApp или на почту, обсудим цели.")],
   service_names=['Уроки бас-гитары', 'Онлайн-уроки бас-гитары', 'Уроки гитары для начинающих', 'Уроки фингер-драмминга (драм-пэд)'],
   job='Преподаватель бас-гитары',
  ),
@@ -159,7 +164,7 @@ def jsonld(lang, t):
       '@graph': [
         {'@type': 'ProfessionalService', '@id': biz, 'name': 'BassMastery — Artem Molodtsov',
          'alternateName': 'BassMastery', 'description': t['desc'], 'url': url, 'image': OG_IMG,
-         'telephone': '+' + PHONE, 'priceRange': 'CHF 50',
+         'telephone': '+' + PHONE, 'priceRange': 'CHF 60',
          'address': {'@type': 'PostalAddress', 'addressLocality': 'Pully', 'postalCode': '1009', 'addressRegion': 'VD', 'addressCountry': 'CH'},
          'geo': {'@type': 'GeoCoordinates', 'latitude': 46.5103, 'longitude': 6.6618},
          'areaServed': [{'@type': 'City', 'name': c} for c in CITIES] + [{'@type': 'AdministrativeArea', 'name': 'Canton de Vaud'}],
@@ -168,9 +173,10 @@ def jsonld(lang, t):
                      'knowsAbout': ['Bass guitar', 'Jazz', 'Funk', 'Fusion', 'Metal', 'Rock', 'Improvisation'],
                      'knowsLanguage': ['fr', 'en', 'ru'], 'workLocation': {'@type': 'Place', 'name': 'Pully, Vaud, Switzerland'}},
          'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': t['categories'],
-            'itemListElement': [{'@type': 'Offer', 'price': '50', 'priceCurrency': 'CHF', 'description': '60 min', 'itemOffered': {'@type': 'Service', 'name': n, 'areaServed': 'Lausanne, Pully, Vaud'}} for n in t['service_names']]},
+            'itemListElement': [{'@type': 'Offer', 'price': '60', 'priceCurrency': 'CHF', 'description': '60 min', 'itemOffered': {'@type': 'Service', 'name': n, 'areaServed': 'Lausanne, Pully, Vaud'}} for n in t['service_names']]},
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+' + PHONE, 'availableLanguage': ['French', 'English', 'Russian'],
                           'url': 'https://wa.me/' + PHONE}},
+        {'@type': 'ReserveAction', 'name': t['book'], 'provider': {'@id': biz}, 'target': {'@type': 'EntryPoint', 'urlTemplate': BOOK_URL}},
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lang, 'about': {'@id': biz}},
         {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,
          'mainEntity': [{'@type': 'Question', 'name': q.replace(' ', ' '), 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace(' ', ' ')}} for q, a in t['faq']]},
@@ -271,6 +277,27 @@ def build(lang, t):
         </section>
 
         <div class="w-full space-y-3">
+            <button
+                type="button"
+                id="book-toggle"
+                aria-expanded="false"
+                aria-controls="book-panel"
+                data-track="booking_open"
+                data-track-label="main_cta"
+                class="inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl font-semibold text-sm uppercase tracking-wide bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-orange-900/40 transition-all hover:scale-[1.02] active:scale-[0.98] border border-amber-300/30"
+            >
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                <span>{e(t['book'])}</span>
+                <i data-lucide="chevron-down" id="book-chevron" class="w-4 h-4 ml-1 transition-transform"></i>
+            </button>
+
+            <div id="book-panel" class="hidden w-full rounded-2xl border border-slate-700 bg-slate-900/70 p-3 space-y-3">
+                <p class="text-sm text-slate-300 text-center">{e(t['book_hint'])}</p>
+                <iframe id="book-frame" data-src="{e(BOOK_URL)}?gv=true" title="{e(t['book'])}" class="w-full h-[640px] rounded-xl bg-white" frameborder="0"></iframe>
+                <a href="{e(BOOK_URL)}" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-violet-300 underline">{e(t['book_open'])}</a>
+            </div>
+            <noscript><a href="{e(BOOK_URL)}" class="block text-center text-violet-300 underline">{e(t['book'])}</a></noscript>
+
             <a
                 id="whatsapp-cta"
                 data-track="whatsapp_click"
@@ -368,6 +395,17 @@ def build(lang, t):
         emailErrorStatus.classList.add('hidden');
       }};
       const applyEmailPresets = () => {{ emailSubjectInput.value = L.preset_subject; emailBodyInput.value = L.wa_text; }};
+
+      // booking calendar loads only when opened
+      const toggleBooking = () => {{
+        const panel = $('book-panel'), frame = $('book-frame');
+        const open = panel.classList.toggle('hidden') === false;
+        if (open && !frame.src) frame.src = frame.dataset.src;
+        $('book-chevron').classList.toggle('rotate-180', open);
+        $('book-toggle').setAttribute('aria-expanded', String(open));
+      }};
+      $('book-toggle').addEventListener('click', toggleBooking);
+      if (location.hash === '#book') {{ toggleBooking(); $('book-toggle').scrollIntoView(); }}
 
       $('email-toggle').addEventListener('click', () => {{
         if (!emailPanel.classList.contains('hidden')) {{
