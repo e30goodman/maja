@@ -282,7 +282,7 @@ def build(lang, t):
                     <h2 class="text-lg font-bold text-slate-100">{e(t['book'])}</h2>
                     <p class="text-sm text-slate-400">{e(t['book_hint'])}</p>
                 </div>
-                <div id="book-days" class="flex gap-2 overflow-x-auto pb-1"></div>
+                <div id="book-days" style="scrollbar-width: thin; scrollbar-color: #475569 transparent" class="flex gap-2 overflow-x-auto pb-1"></div>
                 <div id="book-times" class="grid grid-cols-4 gap-2"></div>
                 <form id="book-form" class="hidden space-y-2">
                     <input id="book-name" required maxlength="60" autocomplete="given-name" placeholder="{e(t['book_name'])}" aria-label="{e(t['book_name'])}" class="w-full px-3 py-3 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-base focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400" />
