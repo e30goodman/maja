@@ -1216,6 +1216,22 @@
                                 ]
                             }
                         ]
+                    },
+                    {
+                        id: 'm2-l25',
+                        title: 'Leçon 25 — Dominante secondaire et substitution tritonique',
+                        description: 'Une boucle de 4 mesures : d’abord diatonique, puis avec deux dominantes.',
+                        details: [
+                            '<span class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full"><span class="flex items-baseline rounded bg-slate-700/40 border border-slate-600 px-1 py-2 font-mono"><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">3</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">6</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">2</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">5</b><span class="text-slate-400 text-[11px] ml-0.5">dom</span></span></span><span class="flex items-baseline rounded bg-slate-700/40 border border-slate-600 px-1 py-2 font-mono"><span class="text-center whitespace-nowrap" style="flex:2 1 0"><b class="text-white text-[15px]">1</b><span class="text-slate-400 text-[11px] ml-0.5">Δ</span></span><span class="text-center whitespace-nowrap" style="flex:2 1 0"><b class="text-white text-[15px]">6</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span></span><span class="flex items-baseline rounded bg-slate-700/40 border border-slate-600 px-1 py-2 font-mono"><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">3</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-amber-400 text-[15px]">6</b><span class="text-amber-400/70 text-[11px] ml-0.5">dom</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-white text-[15px]">2</b><span class="text-slate-400 text-[11px] ml-0.5">m7</span></span><span class="text-center whitespace-nowrap" style="flex:1 1 0"><b class="text-sky-400 text-[15px]">♭2</b><span class="text-sky-400/70 text-[11px] ml-0.5">dom</span></span></span><span class="flex items-baseline rounded bg-slate-700/40 border border-slate-600 px-1 py-2 font-mono"><span class="text-center whitespace-nowrap" style="flex:4 1 0"><b class="text-white text-[15px]">1</b><span class="text-slate-400 text-[11px] ml-0.5">Δ</span></span></span></span>',
+                            '<span><strong class="text-amber-400">6 dom = dominante secondaire</strong> : le 5 du 2.</span>',
+                            '<span><strong class="text-sky-400">♭2 dom = substitution tritonique</strong> : remplace le 5, la basse descend 2 – ♭2 – 1.</span>'
+                        ],
+                        tasks: [
+                            {
+                                id: 't2-25-1',
+                                text: 'Jouer la boucle et entendre la différence entre les deux moitiés.'
+                            }
+                        ]
                     }
                 ]
             },
@@ -1350,7 +1366,7 @@
         // 2. STATE MANAGEMENT (Variable Storage)
         // ==========================================
         let completedTasks = new Set(JSON.parse(localStorage.getItem('maja_bass_progress_v2') || '[]'));
-        let expandedLessons = new Set(['m2-l24']);
+        let expandedLessons = new Set(['m2-l25']);
         let expandedTaskDetails = new Set();
         // Default photos for task t1-1-2
         const DEFAULT_PHOTOS = [
@@ -1420,7 +1436,7 @@
         // ==========================================
         // 3. RENDER LOGIC
         // ==========================================
-        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 24 en haut,
+        // Ordre d'affichage : la leçon la plus récente en premier (Leçon 25 en haut,
         // Leçon 1 tout en bas). Les pratiques restent groupées juste après leur leçon parente.
         function orderLessonsForDisplay(lessons) {
             const groups = [];
@@ -1484,7 +1500,7 @@
                     }
                     
                     const isPractice = lesson.isPractice;
-                    const isCurrent = lesson.id === 'm2-l24';
+                    const isCurrent = lesson.id === 'm2-l25';
                     const isLessonLocked = !!lesson.locked;
                     const isExpanded = expandedLessons.has(lesson.id);
                     
