@@ -76,6 +76,9 @@ jobs:
           cp -R maja/public/promo/. pages-artifact/promo/
           mkdir -p pages-artifact/fretboard
           cp -R maja/public/fretboard/. pages-artifact/fretboard/
+          # [claude] lecteur d'accords 2-5-1-6 (leçon 25)
+          mkdir -p pages-artifact/accords
+          cp -R maja/public/accords/. pages-artifact/accords/
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4

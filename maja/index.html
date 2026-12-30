@@ -166,7 +166,7 @@
                 </div>
             </div>
             </div>
-            <p id="video-modal-hint" class="text-center text-sm text-slate-400 mt-4 border-t border-slate-800 pt-4">
+            <p class="text-center text-sm text-slate-400 mt-4 border-t border-slate-800 pt-4">
                 Backing track sans basse — jouez la ligne de basse par-dessus.
             </p>
         </div>
@@ -1232,16 +1232,9 @@
                         tasks: [
                             {
                                 id: 't2-25-3',
-                                text: '2 – 5 – 1 – 6 en majeur : écoute, puis joue les accords en arpèges.',
+                                text: '2 – 5 – 1 – 6 en majeur, puis en mineur : écoute, puis joue les accords en arpèges.',
                                 videoLinks: [
-                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-majeur.mp4?v=2', inline: true, title: '2 – 5 – 1 – 6 en majeur' }
-                                ]
-                            },
-                            {
-                                id: 't2-25-4',
-                                text: '2 – 5 – 1 – 6 en mineur : écoute, puis joue les accords en arpèges.',
-                                videoLinks: [
-                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-mineur.mp4?v=2', inline: true, title: '2 – 5 – 1 – 6 en mineur' }
+                                    { label: 'Lecteur', url: 'https://e30goodman.github.io/maja/accords/' }
                                 ]
                             }
                         ]
@@ -1813,7 +1806,6 @@
             const modal = document.getElementById('video-modal');
             const player = document.getElementById('video-modal-player');
             document.getElementById('video-modal-title').innerText = title || 'Vidéo';
-            document.getElementById('video-modal-hint').innerText = url.includes('/maja-2516-') ? 'Regarde les degrés et joue les arpèges par-dessus.' : 'Backing track sans basse — jouez la ligne de basse par-dessus.';
             if (player.getAttribute('src') !== url) player.setAttribute('src', url);
             modal.classList.remove('hidden');
             const p = player.play();
