@@ -1234,18 +1234,19 @@
                             { id: 't2-25-2', text: 'Boucle 2 : entendre les dominantes, puis leurs substitutions.' },
                             {
                                 id: 't2-25-3',
-                                text: '2 – 5 – 1 – 6 en majeur : regarde, écoute, puis joue la même chose à la basse, en walking.',
+                                text: '2 – 5 – 1 – 6 en majeur : écoute, puis joue les accords en arpèges.',
                                 videoLinks: [
-                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-majeur.mp4', inline: true, title: '2 – 5 – 1 – 6 en majeur' }
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-majeur.mp4?v=2', inline: true, title: '2 – 5 – 1 – 6 en majeur' }
                                 ]
                             },
                             {
                                 id: 't2-25-4',
-                                text: '2 – 5 – 1 – 6 en mineur : regarde, écoute, puis joue la même chose à la basse, en walking.',
+                                text: '2 – 5 – 1 – 6 en mineur : écoute, puis joue les accords en arpèges.',
                                 videoLinks: [
-                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-mineur.mp4', inline: true, title: '2 – 5 – 1 – 6 en mineur' }
+                                    { label: 'Vidéo', url: 'https://drop.shareyourstuff.lol/drop/m/maja-2516-mineur.mp4?v=2', inline: true, title: '2 – 5 – 1 – 6 en mineur' }
                                 ]
-                            }
+                            },
+                            { id: 't2-25-5', text: 'Quand les arpèges passent bien : walking bass, une octave plus bas.' }
                         ]
                     }
                 ]
@@ -1815,7 +1816,7 @@
             const modal = document.getElementById('video-modal');
             const player = document.getElementById('video-modal-player');
             document.getElementById('video-modal-title').innerText = title || 'Vidéo';
-            document.getElementById('video-modal-hint').innerText = url.includes('/maja-2516-') ? 'Regarde les degrés, puis joue la même chose à la basse.' : 'Backing track sans basse — jouez la ligne de basse par-dessus.';
+            document.getElementById('video-modal-hint').innerText = url.includes('/maja-2516-') ? 'Regarde les degrés et joue les arpèges par-dessus.' : 'Backing track sans basse — jouez la ligne de basse par-dessus.';
             if (player.getAttribute('src') !== url) player.setAttribute('src', url);
             modal.classList.remove('hidden');
             const p = player.play();
