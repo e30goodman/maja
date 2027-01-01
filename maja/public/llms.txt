@@ -11,10 +11,10 @@
 - Tarif / price : premier cours d'essai gratuit, puis 60 CHF le cours d'une heure (first trial lesson free, then CHF 60 per one-hour lesson).
 - Lieu / place : chez Artem à Pully au domicile de l'élève, ou en ligne (at the teacher's in Pully, at the student's home, or online).
 - Contact : WhatsApp +41 78 220 52 62 — https://wa.me/41782205262
-- Réservation / booking : calendrier en ligne sur la page (online calendar on the page) — https://e30goodman.github.io/maja/promo.html#book
+- Réservation / booking : calendrier en ligne sur la page (online calendar on the page) — https://artemmolodtsov.ch/cours-de-basse/#book
 
 ## Pages
-- [Cours de basse à Lausanne et Pully (FR)](https://e30goodman.github.io/maja/promo.html)
-- [Bass lessons in Lausanne & Pully (EN)](https://e30goodman.github.io/maja/promo-en.html)
-- [Уроки бас-гитары в Лозанне и Пюйи (RU)](https://e30goodman.github.io/maja/promo-ru.html)
-- [Vidéos par style : jazz/funk](https://e30goodman.github.io/maja/promo/jazz-funk.html), [fusion](https://e30goodman.github.io/maja/promo/fusion.html), [metal](https://e30goodman.github.io/maja/promo/metal.html), [rock](https://e30goodman.github.io/maja/promo/rock.html), [improvisation](https://e30goodman.github.io/maja/promo/jam.html)
+- [Cours de basse à Lausanne et Pully (FR)](https://artemmolodtsov.ch/cours-de-basse/)
+- [Bass lessons in Lausanne & Pully (EN)](https://artemmolodtsov.ch/en/bass-lessons/)
+- [Уроки бас-гитары в Лозанне и Пюйи (RU)](https://artemmolodtsov.ch/ru/uroki-bas-gitary/)
+- [Vidéos par style : jazz/funk](https://artemmolodtsov.ch/cours-de-basse/jazz-funk/), [fusion](https://artemmolodtsov.ch/cours-de-basse/fusion/), [metal](https://artemmolodtsov.ch/cours-de-basse/metal/), [rock](https://artemmolodtsov.ch/cours-de-basse/rock/), [improvisation](https://artemmolodtsov.ch/cours-de-basse/jam/)
