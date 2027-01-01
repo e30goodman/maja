@@ -231,6 +231,7 @@ def build(lang, t):
     </script>
     <script src="./js/analytics-config.js"></script>
     <script src="./js/analytics.js"></script>
+    <script defer src="https://hi.shareyourstuff.lol/h.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
